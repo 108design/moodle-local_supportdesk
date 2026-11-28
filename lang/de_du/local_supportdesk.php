@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with Moodle. If not, see <https://www.gnu.org/licenses/>.
  *
- * File documentation for lang/de/local_supportdesk.php.
+ * File documentation for lang/de_du/local_supportdesk.php.
  *
  * @package   local_supportdesk
  * @copyright 2026 Andreas Giesen, 108design
@@ -32,9 +32,9 @@ $string['browser_no_audio'] = 'Dein Browser unterstützt die Audiowiedergabe nic
 $string['categoryinuse'] = 'Verschiebe die Tickets zunächst in einen anderen Support-Bereich.';
 $string['delete_department_confirm'] = 'Möchtest du diesen Support-Bereich löschen? Bereiche mit Tickets können nicht gelöscht werden.';
 $string['description_placeholder'] = 'Beschreibe dein Anliegen möglichst genau.';
-$string['email_confirm_body'] = '<p>Hallo {$a->firstname},</p><p>Dein Ticket #{$a->id} zu {$a->title} ist eingegangen.</p><p>Support-Bereich: {$a->category}<br>Status: {$a->status}<br>Datum: {$a->date}</p><p><a href="{$a->url}">Ticket ansehen</a></p><p>Dein Support-Team von {$a->site}</p>';
+$string['email_confirm_body'] = '<p>Hallo {$a->firstname},</p><p>dein Ticket #{$a->id} zu {$a->title} ist eingegangen.</p><p>Support-Bereich: {$a->category}<br>Status: {$a->status}<br>Datum: {$a->date}</p><p><a href="{$a->url}">Ticket ansehen</a></p><p>Dein Support-Team von {$a->site}</p>';
 $string['email_confirm_body_plain'] = 'Hallo {$a->firstname},
-Dein Ticket #{$a->id} zu {$a->title} ist eingegangen.
+dein Ticket #{$a->id} zu {$a->title} ist eingegangen.
 Status: {$a->status}
 {$a->url}
 Dein Support-Team von {$a->site}';
@@ -67,7 +67,7 @@ $string['visitor_authdisabled'] = 'Aktiviere Magic Link in der Moodle-Authentifi
 $string['visitor_newaccountsdisabled'] = 'Erlaube die Kontoerstellung in Magic Link und in den Moodle-Authentifizierungseinstellungen.';
 $string['visitor_heading'] = 'Dein Anliegen an den Support';
 $string['visitor_intro'] = 'Bestätige deine E-Mail-Adresse per Magic Link. Danach kannst du dein Ticket erstellen oder deine bisherigen Tickets aufrufen.';
-$string['visitor_account_hint'] = 'Du brauchst kein Passwort. Falls noch kein Konto besteht, erstellt Moodle nach der E-Mail-Bestätigung ein Konto mit deinem Vor- und Nachnamen.';
+$string['visitor_account_hint'] = 'Du brauchst kein Kennwort. Falls noch kein Konto besteht, erstellt Moodle nach der E-Mail-Bestätigung ein Konto mit deinem Vor- und Nachnamen.';
 $string['department_team_help'] = 'Wähle aktive Personen mit der systemweiten Rolle Support. Sie erhalten die Meldungen dieses Bereichs. Ist die Teamtrennung aktiv, können sie auch die Tickets des Bereichs bearbeiten.';
 $string['department_team_empty'] = 'Noch keine auswählbaren Personen. Weise den gewünschten Personen zunächst die Rolle Support auf Systemebene zu.';
 $string['public_help'] = 'Du kannst dein Anliegen ohne Anmeldung senden. Für den weiteren Verlauf meldest du dich anschließend im selben Browser mit einem bestätigten Moodle-Konto und derselben E-Mail-Adresse an. Es wird kein Konto automatisch angelegt.';
