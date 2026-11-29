@@ -24,10 +24,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright 2026 Andreas Giesen, 108design.
 defined('MOODLE_INTERNAL') || die();
-
 $string['general'] = 'Allgemein';
 $string['deletion_failed'] = 'Der Support-Bereich konnte nicht gelöscht werden. Prüfen Sie, ob noch Tickets zugeordnet sind.';
 $string['update_failed'] = 'Der Support-Bereich konnte nicht aktualisiert werden.';
+// Modified 2026-10-03 by 108design: complete native UI localisation.
 $string['access_denied'] = 'Sie dürfen dieses Ticket nicht ansehen.';
 $string['action_needed_hint'] = 'Der Support hat geantwortet. Bitte antworten Sie auf das Ticket.';
 $string['actions'] = 'Aktionen';
@@ -287,20 +287,26 @@ $string['we_are_working_hint'] = 'Wir bearbeiten Ihr Anliegen.';
 $string['welcome_message'] = 'Support Desk';
 $string['write_your_reply'] = 'Ihre Antwort';
 $string['writereply'] = 'Ihre Antwort';
+
 $string['badge_color'] = 'Badge-Farbe';
 $string['badge_color_help'] = 'Diese Farbe kennzeichnet den Support-Bereich in Listen und Tickets.';
 $string['invalidbadgecolor'] = 'Bitte eine gültige Farbe im Format #RRGGBB wählen.';
 $string['choose_files'] = 'Dateien auswählen';
 $string['date_format'] = '%d. %b %Y, %H:%M';
+
 $string['stats_total_one'] = 'Ticket insgesamt';
 $string['stats_total_many'] = 'Tickets insgesamt';
 $string['stats_open_one'] = 'offenes Ticket';
 $string['stats_open_many'] = 'offene Tickets';
 $string['stats_closed_one'] = 'geschlossenes Ticket';
 $string['stats_closed_many'] = 'geschlossene Tickets';
+
 $string['department_column'] = 'Bereich';
 $string['assignee_column'] = 'Zuständig';
+
 $string['paste_image_hint'] = 'Screenshots hier mit Strg+V / ⌘V als Anhang einfügen.';
+
+// Visitor entry and department notification teams, 2026-10-03.
 $string['visitoraccess'] = 'Besucherzugang per Magic Link';
 $string['visitoraccess_desc'] = 'Standardmäßig aus. Besucher/innen können ihre E-Mail bestätigen und danach ein Ticket erstellen oder ihre Tickets öffnen. Erfordert das aktivierte, nutzbare Plugin 108design Magic Link (auth_magiclink) und erlaubte Kontoerstellung. Bestehende Moodle-Anmeldung bleibt verfügbar.';
 $string['visitor_missing'] = 'Installieren Sie das optionale Plugin Magic Link Authentication (auth_magiclink), um den Besucherzugang nach E-Mail-Bestätigung auszuwählen.';
@@ -328,18 +334,23 @@ $string['messageprovider:department_ticket'] = 'Support-Team: Tickets im zugeord
 $string['messageprovider:ticket_reply'] = 'Antworten auf eigene Support-Tickets';
 $string['privacy:metadata:members'] = 'Zuordnung von Support-Nutzer/innen zu Benachrichtigungsteams.';
 $string['privacy:metadata:messages'] = 'Ticketbezogene Benachrichtigungen über Moodle-Nachrichten.';
+
 $string['privacy:metadata:fallback_email'] = 'Ticketnummer, Betreff, Bereich und Ticket-Link werden bei fehlender Mitarbeiterzuordnung oder aktivierter Zusatzkopie an die konfigurierte Support-Kontaktadresse gesendet.';
+
 $string['image_gallery'] = 'Ticketbilder';
 $string['image_previous'] = 'Vorheriges Bild';
 $string['image_next'] = 'Nächstes Bild';
 $string['image_zoom'] = 'Bild vergrößern';
 $string['image_error'] = 'Das Bild konnte nicht geladen werden.';
 $string['image_thumbnail'] = 'Bild {$a} anzeigen';
+
 $string['allowvoicenotes'] = 'Sprachnachrichten erlauben';
 $string['allowvoicenotes_desc'] = 'Erlaubt Mikrofonaufnahmen in neuen Tickets und Antworten. Standardmäßig aus. Vorhandene Sprachnachrichten bleiben abspielbar; normale Dateianhänge sind weiterhin möglich.';
 $string['voicenotes_disabled'] = 'Sprachnachrichten sind derzeit deaktiviert.';
+
 $string['copyallsupportemail'] = 'Alle Tickets zusätzlich an diese Adresse schicken';
 $string['copyallsupportemail_desc'] = 'Standardmäßig aus. Wenn aktiviert, erhält die oben eingestellte Supportadresse zusätzlich alle Ticketbenachrichtigungen (neue Tickets, Antworten und Bereichswechsel), auch wenn ein Bereichsteam oder eine zuständige Person zugeordnet ist. Ohne gültige Adresse wird keine Kopie versendet. Die Adresse erhält dadurch keinen Zugriff auf Tickets. Eine Zusatzkopie entfällt, wenn dieselbe Adresse für dieses Ereignis bereits als Moodle-Mail-Empfänger vorgesehen ist. Reine Moodle-Benachrichtigungen ohne E-Mail unterdrücken die Kopie nicht.';
+
 $string['publiccreate'] = 'Ticketerstellung ohne Anmeldung erlauben';
 $string['publiccreate_desc'] = 'Explizit opt-in, standardmäßig aus. Aktiviert /local/supportdesk/public.php nur mit gültig konfiguriertem Turnstile. Besucher/innen können ein Ticket erstellen; Verlauf und Anhänge erfordern die Moodle-Anmeldung. Maximal fünf Einsendungen je IP in zehn Minuten.';
 $string['turnstilesitekey'] = 'Turnstile: Website-Schlüssel';
@@ -385,33 +396,54 @@ $string['visitor_login_help'] = 'Sie haben bereits einen Moodle-Zugang? Verwende
 $string['public_turnstile_notice'] = 'Dieses Formular verwendet Cloudflare Turnstile zum Spam-Schutz. Dabei werden technische Browserdaten an Cloudflare übertragen; Ihre Ticketinhalte werden nicht zur Prüfung gesendet.';
 $string['privacy:metadata:contacts'] = 'Kontaktangaben öffentlicher Tickets und spätere Zuordnung zum angemeldeten Konto.';
 $string['privacy:metadata:turnstile'] = 'Cloudflare verarbeitet die Prüfantwort, den Website-Hostnamen und technische Browserdaten für den Spam-Schutz der öffentlichen Ticketerstellung. Ticketinhalte werden nicht gesendet.';
+
+// Contextual administration help.
+$string['team_tickets'] = 'Teamtickets und eigene Tickets';
+$string['teamvisibility'] = 'Tickets nach Support-Team einschränken';
+$string['teamvisibility_desc'] = 'Support-Mitarbeitende sehen Tickets ihrer Bereiche, persönlich zugewiesene und selbst erstellte Tickets. Website-Administrator/innen sehen alle Tickets.';
 $string['adminhelp'] = 'Hilfe zur Verwaltung';
 $string['adminhelpmore'] = 'Mehr dazu im Hilfepanel';
 $string['adminhelptopics'] = 'Hilfethemen';
 $string['adminhelp_overview'] = 'Support-Zugang einrichten';
-$string['adminhelp_overview_article'] = '<p>Wählen Sie unter Zugang zum Support Desk die gewünschte Zugangsart und prüfen Sie sie angemeldet und abgemeldet. Standardmäßig ist eine Anmeldung erforderlich. Gasttickets benötigen beide Turnstile-Schlüssel.</p><p>Magic Link Authentication (auth_magiclink) ist ein optionales Plugin für Anmeldung und Kontoanlage nach E-Mail-Bestätigung. Nach der Installation erscheint Anmeldung per Magic Link unter Zugang zum Support Desk. Aktivieren Sie Magic Link in der Moodle-Authentifizierung und erlauben Sie die Kontoerstellung in Magic Link und Moodle. Die Seite zeigt fehlende Voraussetzungen. Ist eine gespeicherte Zugangsart nicht nutzbar, greift die normale Anmeldung.</p><p>Die Marketplace-Ausgabe von Magic Link benötigt keine Aktivierung. Eine ältere Ausgabe kann ihre eigene Aktivierung voraussetzen. Magic Link erhält vorhandene Anmeldeverfahren und beachtet seine Kontobeschränkungen sowie Moodles MFA-Regeln. Ältere Gasttickets werden nicht allein anhand der E-Mail-Adresse übernommen.</p><p>Sprachaufnahmen sind optional und benötigen die Mikrofonfreigabe des Browsers. Team- und Postfachbenachrichtigungen erklärt das Hilfethema Team und Benachrichtigungen.</p>';
+$string['adminhelp_overview_article'] = '<p>Wählen Sie unter „Zugang zum Support Desk“ die gewünschte Zugangsart und prüfen Sie sie angemeldet und abgemeldet. Standardmäßig ist eine Anmeldung erforderlich. Gasttickets benötigen beide Turnstile-Schlüssel.</p><p>Magic Link Authentication (auth_magiclink) ist ein optionales Plugin für Anmeldung und Kontoanlage nach E-Mail-Bestätigung. Nach der Installation erscheint „Anmeldung per Magic Link“ unter „Zugang zum Support Desk“. Aktivieren Sie Magic Link in der Moodle-Authentifizierung und erlauben Sie die Kontoerstellung in Magic Link und Moodle. Die Seite zeigt fehlende Voraussetzungen. Ist eine gespeicherte Zugangsart nicht nutzbar, greift die normale Anmeldung.</p><p>Die Marketplace-Ausgabe von Magic Link benötigt keine Aktivierung. Eine ältere Ausgabe kann ihre eigene Aktivierung voraussetzen. Magic Link erhält vorhandene Anmeldeverfahren und beachtet seine Kontobeschränkungen sowie Moodles MFA-Regeln. Ältere Gasttickets werden nicht allein anhand der E-Mail-Adresse übernommen.</p><p>Sprachaufnahmen sind optional und benötigen die Mikrofonfreigabe des Browsers. Team- und Postfachbenachrichtigungen erklärt das Hilfethema „Team und Benachrichtigungen“.</p>';
 $string['adminhelp_delivery'] = 'Team und Benachrichtigungen';
-$string['adminhelp_delivery_article'] = '<p>Ordnen Sie die Support-Mitarbeitenden unter „Support-Bereiche“ ihren Bereichen zu. Aktivieren Sie anschließend „Tickets nach Support-Team einschränken“. Website-Administrator/innen sehen alle Tickets und können sie zwischen Bereichen verschieben oder bereichsübergreifend zuweisen. In einem Bereich ohne Team bearbeiten Website-Administrator/innen und persönlich zugewiesene Support-Mitarbeitende die Tickets.</p><p>Neue Tickets und Antworten der anfragenden Person meldet Support Desk zuerst dem Bereichsteam, sonst der zuständigen Person oder dem Supportpostfach. Wenn Sie E-Mail-Kopien für alle Tickets aktivieren, bekommt das konfigurierte Postfach auch Meldungen aus anderen Bereichen. Antworten Sie im Ticket, damit Ihre Antwort im Verlauf erscheint.</p>';
+$string['adminhelp_delivery_article'] = '<p>Ordnen Sie die Support-Mitarbeitenden unter „Support-Bereiche“ ihren Bereichen zu. Aktivieren Sie anschließend „Tickets nach Support-Team einschränken“. Website-Administrator/innen sehen alle Tickets und können sie zwischen Bereichen verschieben oder bereichsübergreifend zuweisen. In einem Bereich ohne Team bearbeiten Website-Administrator/innen und persönlich zugewiesene Support-Mitarbeitende die Tickets.</p><p>Neue Tickets und Antworten der anfragenden Person meldet Support Desk zuerst dem Bereichsteam, sonst der zuständigen Person oder dem Supportpostfach. Wenn Sie „Alle Tickets zusätzlich an diese Adresse schicken“ aktivieren, bekommt das konfigurierte Postfach auch Meldungen aus anderen Bereichen. Antworten Sie im Ticket, damit Ihre Antwort im Verlauf erscheint.</p>';
+
 $string['subjectissuerequired'] = 'Geben Sie einen Betreff mit höchstens 255 Zeichen ein und beschreiben Sie Ihr Anliegen.';
+
 $string['replyrequired'] = 'Geben Sie vor dem Senden eine Antwort ein.';
+
 $string['invalidassignee'] = 'Wählen Sie eine verfügbare Person aus dem Support-Team.';
+
 $string['invalidfeedback'] = 'Wählen Sie eine Bewertung von 1 bis 5.';
+
 $string['invalidstatus'] = 'Wählen Sie einen gültigen Ticketstatus.';
+
 $string['invalidpriority'] = 'Wählen Sie eine gültige Priorität.';
+
 $string['invalidattachmentcount'] = 'Wählen Sie höchstens 10 gültige Anhänge.';
+
 $string['invalidattachment'] = 'Der Anhang konnte nicht hochgeladen werden. Prüfen Sie die Datei und versuchen Sie es erneut. Jeder Anhang muss innerhalb von 5 MB und der Uploadgrenze der Website liegen.';
+
 $string['systemactor'] = 'System';
+
 $string['website'] = 'Website';
+
 $string['adminhelp_tickets'] = 'Tickets erstellen und verfolgen';
+
 $string['adminhelp_tickets_help'] = 'Beschreiben Sie Ihr Anliegen, wählen Sie einen Supportbereich und eine Priorität und fügen Sie hilfreiche Dateien hinzu. Öffnen Sie Ihr Ticket, um Antworten zu lesen oder das Gespräch fortzusetzen.';
+
 $string['adminhelp_tickets_article'] = '<p>Wählen Sie einen Supportbereich, geben Sie einen kurzen Betreff ein und beschreiben Sie Ihr Anliegen. Die Priorität gibt die Dringlichkeit an. Sie können bis zu zehn Dateien anhängen, jeweils innerhalb von 5 MB und der Uploadgrenze der Website. Eingefügte Screenshots werden beim Absenden hochgeladen.</p><p>Sprachaufnahmen sind verfügbar, wenn die Administration sie aktiviert hat und Ihr Browser sie erlaubt. Prüfen Sie eine Aufnahme vor dem Absenden. Öffnen Sie ein Ticket aus der Übersicht, um Antworten zu lesen und zu senden. Geschlossene Tickets können Sie einmal bewerten.</p>';
+
 $string['adminhelp_handling'] = 'Support-Team: Tickets bearbeiten';
+
 $string['adminhelp_handling_help'] = 'In der Ticketverwaltung können Sie den Status und die zuständige Person ändern. Interne Notizen sehen nur Personen, die das Ticket bearbeiten dürfen.';
-$string['adminhelp_handling_article'] = '<p>Öffnen Sie ein Ticket, um den Status oder die zuständige Person zu ändern. Nutzen Sie interne Notizen für die Zusammenarbeit im Support und das Antwortfeld für Nachrichten an die anfragende Person. Der Verlauf hält Änderungen fest. Unter „Weitere Tickets“ stehen nur Anfragen, die Sie öffnen dürfen.</p><p>Bei aktiver Teamtrennung können Sie Tickets Ihrer Bereiche und persönlich zugewiesene Tickets bearbeiten. Eigene Anfragen außerhalb Ihrer Bereiche bleiben in der Kundenansicht zugänglich. Website-Administrator/innen verwalten die Teams, verschieben Tickets und können sie außerhalb des zuständigen Teams zuweisen.</p><p>Das Bereichsteam erhält die Benachrichtigungen. Berechtigte Teammitglieder mit Spezialistenhinweisen sehen außerdem Meldungen zu kürzlich erstellten offenen Tickets mit hoher oder dringender Priorität.</p>';
+
+$string['adminhelp_handling_article'] = '<p>Öffnen Sie ein Ticket, um den Status oder die zuständige Person zu ändern. Nutzen Sie interne Notizen für die Zusammenarbeit im Support und das Antwortfeld für Nachrichten an die anfragende Person. Der Verlauf hält Änderungen fest. Unter „Weitere Tickets dieser Person“ stehen nur Anfragen, die Sie öffnen dürfen.</p><p>Bei aktiver Teamtrennung können Sie Tickets Ihrer Bereiche und persönlich zugewiesene Tickets bearbeiten. Eigene Anfragen außerhalb Ihrer Bereiche bleiben in der Kundenansicht zugänglich. Website-Administrator/innen verwalten die Teams, verschieben Tickets und können sie außerhalb des zuständigen Teams zuweisen.</p><p>Das Bereichsteam erhält die Benachrichtigungen. Berechtigte Teammitglieder mit Spezialistenhinweisen sehen außerdem Meldungen zu kürzlich erstellten offenen Tickets mit hoher oder dringender Priorität.</p>';
+
 $string['adminhelp_overview_help'] = 'Wählen Sie den Supportzugang und prüfen Sie die Voraussetzungen des gewählten Modus.';
 $string['adminhelp_delivery_help'] = 'Richten Sie Support-Teams und das Postfach ein. Mit der Teamtrennung beschränken Sie die Sicht von Support-Mitarbeitenden auf ihre Bereiche, persönliche Zuweisungen und eigene Anfragen.';
+
 $string['tickethelp'] = 'Support-Desk-Hilfe';
+
 $string['invalidaccessmode'] = 'Wählen Sie eine verfügbare Zugangsart für Support Desk.';
-$string['team_tickets'] = 'Teamtickets und eigene Tickets';
-$string['teamvisibility'] = 'Tickets nach Support-Team einschränken';
-$string['teamvisibility_desc'] = 'Support-Mitarbeitende sehen Tickets ihrer Bereiche, persönlich zugewiesene und selbst erstellte Tickets. Website-Administrator/innen sehen alle Tickets.';

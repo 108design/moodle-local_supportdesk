@@ -24,7 +24,6 @@
  */
 
 defined('MOODLE_INTERNAL') || die();
-
 $string['general'] = 'General';
 $string['deletion_failed'] = 'The department could not be deleted. Check whether tickets are still assigned to it.';
 $string['update_failed'] = 'The department could not be updated.';
@@ -35,6 +34,8 @@ $string['total_tickets'] = 'Total tickets';
 $string['reply'] = 'Reply';
 $string['submit_reply'] = 'Send reply';
 $string['writereply'] = 'Write a reply';
+
+// Modified 2026-10-03 by 108design: complete native UI localisation.
 $string['access_denied'] = 'You do not have permission to view this ticket.';
 $string['action_needed_hint'] = 'Staff have replied. Respond.';
 $string['actions'] = 'Actions';
@@ -186,7 +187,7 @@ $string['ready'] = 'Recording ready';
 $string['recent_tickets_heading'] = 'Other tickets from this person';
 $string['record_voice_note'] = 'Record a voice message';
 $string['recording_finished'] = 'Voice note recorded successfully';
-$string['recording_now'] = 'Recording... click stop when finished';
+$string['recording_now'] = 'Recording… select "Stop voice recording" when finished.';
 $string['recording_unsupported'] = 'Your browser does not support microphone recording. You can upload an audio file as an attachment.';
 $string['remove_file'] = 'Remove';
 $string['reopen_ticket_button'] = 'Reopen ticket';
@@ -287,20 +288,26 @@ $string['visit_my_portfolio'] = 'View the licence';
 $string['we_are_working_hint'] = 'We are reviewing your request.';
 $string['welcome_message'] = 'Support Desk';
 $string['write_your_reply'] = 'Your reply';
+
 $string['badge_color'] = 'Badge colour';
 $string['badge_color_help'] = 'This colour identifies the support department in lists and tickets.';
 $string['invalidbadgecolor'] = 'Choose a valid colour in #RRGGBB format.';
 $string['choose_files'] = 'Choose files';
 $string['date_format'] = '%d %b %Y, %H:%M';
+
 $string['stats_total_one'] = 'ticket in total';
 $string['stats_total_many'] = 'tickets in total';
 $string['stats_open_one'] = 'open ticket';
 $string['stats_open_many'] = 'open tickets';
 $string['stats_closed_one'] = 'closed ticket';
 $string['stats_closed_many'] = 'closed tickets';
+
 $string['department_column'] = 'Department';
 $string['assignee_column'] = 'Assigned to';
+
 $string['paste_image_hint'] = 'Paste screenshots here with Ctrl+V / ⌘V to attach them.';
+
+// Visitor entry and department notification teams, 2026-10-03.
 $string['visitoraccess'] = 'Visitor access through Magic Link';
 $string['visitoraccess_desc'] = 'Off by default. Visitors verify their email before creating a ticket or opening their tickets. Requires the enabled, available 108design Magic Link plugin (auth_magiclink) and permitted account creation. Standard Moodle login remains available.';
 $string['visitor_missing'] = 'Install the optional Magic Link Authentication plugin (auth_magiclink) to select email-verified visitor access.';
@@ -328,18 +335,23 @@ $string['messageprovider:department_ticket'] = 'Support team: tickets in assigne
 $string['messageprovider:ticket_reply'] = 'Replies to your own support tickets';
 $string['privacy:metadata:members'] = 'Assignment of support users to notification teams.';
 $string['privacy:metadata:messages'] = 'Ticket notifications through Moodle messaging.';
+
 $string['privacy:metadata:fallback_email'] = 'Ticket number, subject, area and ticket link are sent to the configured support contact when no staff recipient is assigned or additional copies are enabled.';
+
 $string['image_gallery'] = 'Ticket images';
 $string['image_previous'] = 'Previous image';
 $string['image_next'] = 'Next image';
 $string['image_zoom'] = 'Zoom image';
 $string['image_error'] = 'The image could not be loaded.';
 $string['image_thumbnail'] = 'Show image {$a}';
+
 $string['allowvoicenotes'] = 'Allow voice messages';
 $string['allowvoicenotes_desc'] = 'Allows microphone recordings in new tickets and replies. Disabled by default. Existing voice messages remain playable; ordinary file attachments remain available.';
 $string['voicenotes_disabled'] = 'Voice messages are currently disabled.';
+
 $string['copyallsupportemail'] = 'Send all tickets to this address as well';
 $string['copyallsupportemail_desc'] = 'Disabled by default. When enabled, the support address above additionally receives all ticket notifications (new tickets, replies and area changes), even when a department team or assignee is configured. No copy is sent without a valid address. This does not grant ticket access. The additional copy is omitted when the same address is already selected for Moodle email delivery for this event. In-app notifications without email do not suppress the copy.';
+
 $string['publiccreate'] = 'Allow ticket creation without login';
 $string['publiccreate_desc'] = 'Explicit opt-in, disabled by default. Enables /local/supportdesk/public.php only with configured Turnstile. Visitors can create a ticket; history and attachments require Moodle login. Up to five submissions per IP in ten minutes.';
 $string['turnstilesitekey'] = 'Turnstile: site key';
@@ -385,33 +397,54 @@ $string['visitor_login_help'] = 'Already have a Moodle account? Use your usual l
 $string['public_turnstile_notice'] = 'This form uses Cloudflare Turnstile for spam protection. Technical browser data is shared with Cloudflare; your ticket content is not sent for verification.';
 $string['privacy:metadata:contacts'] = 'Public ticket contact details and subsequent association with a logged-in account.';
 $string['privacy:metadata:turnstile'] = 'Cloudflare processes the verification response, website hostname and technical browser data for public ticket spam protection. Ticket content is not sent.';
+
+// Contextual administration help.
+$string['team_tickets'] = 'Team and personal tickets';
+$string['teamvisibility'] = 'Restrict tickets by support team';
+$string['teamvisibility_desc'] = 'Support staff see tickets from their departments, tickets assigned to them and tickets they submitted. Site administrators see every ticket.';
 $string['adminhelp'] = 'Administration help';
 $string['adminhelpmore'] = 'More in the help panel';
 $string['adminhelptopics'] = 'Help topics';
 $string['adminhelp_overview'] = 'Setting up support access';
-$string['adminhelp_overview_article'] = '<p>Choose Support Desk access and check it while logged in and logged out. Login is the default. Guest tickets require both Turnstile keys.</p><p>Magic Link Authentication (auth_magiclink) is an optional plugin for email-verified login and account creation. Once installed, log in through Magic Link appears under Support Desk access. Enable Magic Link in Moodle authentication and permit account creation in Magic Link and Moodle. The page reports missing prerequisites. A saved unavailable mode falls back to normal login.</p><p>The Marketplace distribution of Magic Link needs no activation. An older distribution may require its own activation. Magic Link keeps existing authentication methods and applies its account restrictions and Moodle MFA policy. It does not claim older guest tickets by email.</p><p>Voice recording is optional and requires browser microphone permission. Team and mailbox notifications are described under Team and notifications.</p>';
+$string['adminhelp_overview_article'] = '<p>Choose "Support Desk access" and check it while logged in and logged out. Login is the default. Guest tickets require both Turnstile keys.</p><p>Magic Link Authentication (auth_magiclink) is an optional plugin for email-verified login and account creation. Once installed, "Log in through Magic Link" appears under "Support Desk access". Enable Magic Link in Moodle authentication and permit account creation in Magic Link and Moodle. The page reports missing prerequisites. A saved unavailable mode falls back to normal login.</p><p>The Marketplace distribution of Magic Link needs no activation. An older distribution may require its own activation. Magic Link keeps existing authentication methods and applies its account restrictions and Moodle MFA policy. It does not claim older guest tickets by email.</p><p>Voice recording is optional and requires browser microphone permission. Team and mailbox notifications are described under "Team and notifications".</p>';
 $string['adminhelp_delivery'] = 'Team and notifications';
-$string['adminhelp_delivery_article'] = '<p>Assign staff to their teams under Support departments, then enable Restrict tickets by support team. Site administrators can see every ticket, move tickets between departments and assign them across teams. If a department has no team, site administrators and the staff assigned to individual tickets handle them.</p><p>Support Desk sends new ticket and requester reply notifications to the department team first, then falls back to the assigned staff member or the support mailbox. If you enable copies for all tickets, the configured mailbox also receives notifications from other departments. Reply in the ticket to add your response to the conversation.</p>';
+$string['adminhelp_delivery_article'] = '<p>Assign staff to their teams under "Support departments", then enable "Restrict tickets by support team". Site administrators can see every ticket, move tickets between departments and assign them across teams. If a department has no team, site administrators and the staff assigned to individual tickets handle them.</p><p>Support Desk sends new ticket and requester reply notifications to the department team first, then falls back to the assigned staff member or the support mailbox. If you enable "Send all tickets to this address as well", the configured mailbox also receives notifications from other departments. Reply in the ticket to add your response to the conversation.</p>';
+
 $string['subjectissuerequired'] = 'Enter a subject of up to 255 characters and describe your issue.';
+
 $string['replyrequired'] = 'Enter a reply before sending it.';
+
 $string['invalidassignee'] = 'Select an available support staff member.';
+
 $string['invalidfeedback'] = 'Select a rating from 1 to 5.';
+
 $string['invalidstatus'] = 'Select a valid ticket status.';
+
 $string['invalidpriority'] = 'Select a valid ticket priority.';
+
 $string['invalidattachmentcount'] = 'Choose no more than 10 valid attachments.';
+
 $string['invalidattachment'] = 'The attachment could not be uploaded. Check the file and try again. Each attachment must be within 5 MB and the site upload limit.';
+
 $string['systemactor'] = 'System';
+
 $string['website'] = 'Website';
+
 $string['adminhelp_tickets'] = 'Creating and following tickets';
+
 $string['adminhelp_tickets_help'] = 'Describe your issue, choose a support area and priority, and add any useful files. Open your ticket to read replies or continue the conversation.';
+
 $string['adminhelp_tickets_article'] = '<p>Choose a support area, enter a short subject and describe your issue. Priority indicates urgency. You can attach up to ten files, each within 5 MB and the site upload limit. Pasted screenshots are uploaded when you submit the form.</p><p>Voice recording is available only when enabled by the administrator and allowed by your browser. Review a recording before sending it. Open a ticket from the overview to read and send replies. closed tickets offer a one-time rating.</p>';
+
 $string['adminhelp_handling'] = 'Support team: managing tickets';
+
 $string['adminhelp_handling_help'] = 'Use the ticket management panel to update the status and assignment. Internal notes are visible to staff who can manage the ticket.';
-$string['adminhelp_handling_article'] = '<p>Open a ticket to update the status or assignment. Use internal notes to coordinate with other staff and the reply field to write to the requester. The history records changes. Recent tickets only shows requests you can open.</p><p>With team restrictions enabled, you can manage tickets from your departments and tickets assigned to you. Your own requests outside those departments remain available in the requester view. Site administrators manage teams, move tickets between departments and assign tickets across teams.</p><p>The department team receives notifications. Eligible team members with the specialist permission also receive alerts for recent open tickets with high or urgent priority.</p>';
+
+$string['adminhelp_handling_article'] = '<p>Open a ticket to update the status or assignment. Use internal notes to coordinate with other staff and the reply field to write to the requester. The history records changes. "Other tickets from this person" only shows requests you can open.</p><p>With team restrictions enabled, you can manage tickets from your departments and tickets assigned to you. Your own requests outside those departments remain available in the requester view. Site administrators manage teams, move tickets between departments and assign tickets across teams.</p><p>The department team receives notifications. Eligible team members with the specialist permission also receive alerts for recent open tickets with high or urgent priority.</p>';
+
 $string['adminhelp_overview_help'] = 'Choose support access and check the prerequisites of the selected mode.';
 $string['adminhelp_delivery_help'] = 'Set up support teams and the support mailbox. Team restrictions limit what staff can see to their departments, personal assignments and their own requests.';
+
 $string['tickethelp'] = 'Support Desk help';
+
 $string['invalidaccessmode'] = 'Select an available Support Desk access method.';
-$string['team_tickets'] = 'Team and personal tickets';
-$string['teamvisibility'] = 'Restrict tickets by support team';
-$string['teamvisibility_desc'] = 'Support staff see tickets from their departments, tickets assigned to them and tickets they submitted. Site administrators see every ticket.';
