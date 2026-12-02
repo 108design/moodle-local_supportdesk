@@ -11,45 +11,29 @@ to colleagues, and manage the conversation in one place.
 ## Screenshots
 
 <details>
-<summary>View screenshots (7)</summary>
+<summary>View screenshots (4)</summary>
 
 Click a preview to open the full-size screenshot.
 
 <table>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg" width="223" height="160" alt="Configure access, notifications, staff roles and voice messages"></a><br>
-<sub>Configure access, notifications, staff roles and voice messages</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg" width="300" height="169" alt="Manage support areas in a separate list"></a><br>
+<sub>Manage support areas in a separate list</sub>
 </td>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-new-no-login.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-new-no-login.jpg" width="115" height="160" alt="Create a guest ticket without signing in"></a><br>
-<sub>Create a guest ticket without signing in</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-area-settings.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-area-settings.jpg" width="152" height="180" alt="Configure area access, guidance, confirmation text and full-content email"></a><br>
+<sub>Configure area access, guidance, confirmation text and full-content email</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-new-logged-in.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-new-logged-in.jpg" width="156" height="160" alt="Create a ticket with files or a voice message"></a><br>
-<sub>Create a ticket with files or a voice message</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-request-form.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-request-form.jpg" width="247" height="180" alt="A direct request form locked to its support area"></a><br>
+<sub>A direct request form locked to its support area</sub>
 </td>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg" width="300" height="91" alt="Ticket overview and status"></a><br>
-<sub>Ticket overview and status</sub>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg" width="300" height="147" alt="Ticket details, assignment and conversation"></a><br>
-<sub>Ticket details, assignment and conversation</sub>
-</td>
-<td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg" width="300" height="135" alt="Reply to a ticket and add attachments"></a><br>
-<sub>Reply to a ticket and add attachments</sub>
-</td>
-</tr>
-<tr>
-<td align="center" colspan="2" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-departments.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-departments.jpg" width="289" height="160" alt="Configure support departments and teams"></a><br>
-<sub>Configure support departments and teams</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-confirmation.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-confirmation.jpg" width="300" height="169" alt="Area confirmation text after a successful request"></a><br>
+<sub>Area confirmation text after a successful request</sub>
 </td>
 </tr>
 </table>
@@ -107,8 +91,7 @@ authentication and permit account creation in both Magic Link and Moodle before
 enabling this visitor mode. Settings and contextual help explain missing prerequisites
 even when Magic Link is not installed.
 
-The current free distribution needs no activation; older distributions retain their
-own activation requirements. Existing accounts keep their authentication method,
+Existing accounts keep their authentication method,
 and the configured MFA policy still applies. Signing in does not automatically
 claim older guest tickets by matching their email address.
 
@@ -139,6 +122,30 @@ account using the submitted email address, then confirm association. Both the
 browser submission proof and matching account email are required. A new account,
 if needed, must be created through the site's normal process. Switching browsers,
 clearing the session or losing the receipt removes this self-service path.
+
+## Support areas and direct forms
+
+The support-area page lists existing areas. Open a dedicated form to add or edit
+an area, its team and its settings. Each area can require sign-in, even when guest
+tickets are enabled site-wide.
+
+Copy a direct form link that preselects an area, or a locked link that keeps the
+request in that area. Add optional formatted guidance before the issue field and
+a confirmation message after a successful submission. Each form shows the texts
+for its selected area. Signed-in-only areas and their guidance remain unavailable
+in guest forms.
+
+## Full ticket details by email
+
+Each area can opt in to **Email full ticket content and attachments**. Its authorised
+support recipients then receive the original request, requester contact details
+and attachments. Requester replies include their own saved text and attachments.
+One file is attached directly; several files are packaged together as a ZIP.
+Internal notes stay out of these emails.
+
+This option is off by default. Moodle notification preferences and attachment
+settings still apply. In-app notifications, ordinary requester notifications and
+the optional global mailbox copy keep their existing content.
 
 ## Support teams and notifications
 
@@ -203,6 +210,6 @@ This program comes without warranty; see the GPL for the applicable terms.
 
 ## Optional Magic Link sign-in
 
-Magic Link is optional and available free of charge, without activation, from [GitHub](https://github.com/108design/moodle-auth_magiclink). A Moodle Marketplace listing is expected shortly. Standard Moodle sign-in remains available.
+Magic Link is optional and available free of charge from [GitHub](https://github.com/108design/moodle-auth_magiclink). Standard Moodle sign-in remains available.
 
 The 108design name and logo are subject to the [name and logo notice](TRADEMARKS.md).
