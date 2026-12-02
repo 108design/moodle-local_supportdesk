@@ -39,6 +39,10 @@
                 <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" />
                 <FIELD NAME="description" TYPE="text" NOTNULL="false" SEQUENCE="false" />
                 <FIELD NAME="color" TYPE="char" LENGTH="7" NOTNULL="true" DEFAULT="#64748b" SEQUENCE="false" />
+                <FIELD NAME="loginrequired" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" />
+                <FIELD NAME="intro" TYPE="text" NOTNULL="false" SEQUENCE="false" />
+                <FIELD NAME="confirmation" TYPE="text" NOTNULL="false" SEQUENCE="false" />
+                <FIELD NAME="emailfullcontent" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" />
                 <FIELD NAME="created_by" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" />
                 <FIELD NAME="ip_address" TYPE="char" LENGTH="45" NOTNULL="false" SEQUENCE="false" />
                 <FIELD NAME="created_at" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" />

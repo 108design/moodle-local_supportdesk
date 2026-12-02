@@ -121,6 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
             $replyid = $DB->insert_record('local_supportdesk_replies', $reply);
             if ($replyid) {
+                $reply->id = $replyid;
                 $fs = get_file_storage();
                 if (!empty($_FILES['reply_files']['name'][0])) {
                     foreach ($_FILES['reply_files']['name'] as $key => $name) {

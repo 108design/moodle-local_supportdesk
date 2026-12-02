@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Contextual settings help, following the standalone Frontpage panel contract. */
 final class admin_help {
-    private const TOPICS = ['overview', 'delivery', 'tickets', 'handling'];
+    private const TOPICS = ['overview', 'delivery', 'tickets', 'handling', 'departments', 'publictickets', 'departmentcontent', 'departmentmail'];
     private static array $topics = [];
     private static bool $prepared = false;
 
@@ -40,6 +40,9 @@ final class admin_help {
         }
         if (admin_branding::page_capability() !== null) {
             self::$topics = ['overview', 'delivery'];
+        } else if ($PAGE->url->get_path() === (new \moodle_url('/local/supportdesk/public.php'))->get_path()
+                && public_intake::enabled() && (!isloggedin() || isguestuser())) {
+            self::$topics = ['publictickets'];
         } else {
             $context = \context_system::instance();
             $managedepartments = $PAGE->url->get_path() === (new \moodle_url('/local/supportdesk/add_category.php'))->get_path()
@@ -53,6 +56,11 @@ final class admin_help {
             self::$topics = ['tickets'];
             if (access::can_manage() || $managedepartments) {
                 self::$topics[] = 'handling';
+            }
+            if ($managedepartments) {
+                self::$topics[] = 'departments';
+                self::$topics[] = 'departmentcontent';
+                self::$topics[] = 'departmentmail';
             }
         }
         $PAGE->add_body_class('local-supportdesk-admin-help-page');
@@ -100,7 +108,8 @@ final class admin_help {
 
     /** Match the panel name to its audience. */
     private static function title(): string {
-        return get_string(in_array('tickets', self::$topics, true) ? 'tickethelp' : 'adminhelp', 'local_supportdesk');
+        return get_string(array_intersect(['tickets', 'publictickets'], self::$topics) ? 'tickethelp' : 'adminhelp',
+            'local_supportdesk');
     }
 
     /** Always available in the native Topnav user area on the registered page. */

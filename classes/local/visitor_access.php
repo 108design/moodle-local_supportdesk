@@ -72,7 +72,17 @@ class visitor_access {
         }
         $base = '/local/supportdesk/';
         $path = $parts['path'] ?? '';
-        if ($path === $base . 'index.php' || $path === $base . 'add.php') {return new \moodle_url($path);}
+        if ($path === $base . 'index.php') {return new \moodle_url($path);}
+        if ($path === $base . 'add.php') {
+            parse_str($parts['query'] ?? '', $query);
+            $params = [];
+            if (isset($query['department']) && is_string($query['department'])
+                    && ctype_digit($query['department']) && (int)$query['department'] > 0) {
+                $params['department'] = (int)$query['department'];
+                if (($query['locked'] ?? '') === '1') {$params['locked'] = 1;}
+            }
+            return new \moodle_url($path, $params);
+        }
         if ($path === $base . 'view.php') {
             parse_str($parts['query'] ?? '', $query);
             if (isset($query['id']) && is_string($query['id']) && ctype_digit($query['id']) && (int)$query['id'] > 0) {
@@ -84,9 +94,18 @@ class visitor_access {
 
     public static function require_user(\moodle_url $target): void {
         access::require_enabled();
+        if ((!isloggedin() || isguestuser()) && basename($target->get_path()) === 'add.php') {
+            $params = $target->params();
+            $selection = new department_selection((int)($params['department'] ?? 0), !empty($params['locked']));
+            if ($selection->requires_login()) {
+                global $SESSION;
+                $SESSION->wantsurl = $target->out(false);
+                redirect(get_login_url());
+            }
+        }
         if ((!isloggedin() || isguestuser()) && public_intake::enabled()) {
             if (basename($target->get_path()) === 'add.php') {
-                redirect(new \moodle_url('/local/supportdesk/public.php'));
+                redirect(new \moodle_url('/local/supportdesk/public.php', $target->params()));
             }
             redirect(new \moodle_url('/local/supportdesk/entry.php', ['next' => $target->out_as_local_url(false)]));
         }

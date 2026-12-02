@@ -73,6 +73,16 @@ final class public_intake_test extends \advanced_testcase {
         $this->rejects(fn() => $intake::submit($data, [], 'token'), 'public_verification_failed');
         $this->assertFalse($DB->record_exists('local_supportdesk_tickets', []));
     }
+    public function test_anonymous_service_rejects_protected_area_before_captcha_or_ticket_creation(): void {
+        global $DB;
+        [$intake, $data] = $this->setup_intake();
+        $DB->set_field('local_supportdesk_categories', 'loginrequired', 1, ['id' => $data['category_id']]);
+        $intake::$pass = false;
+        $this->rejects(fn() => $intake::submit($data, [], 'token'), 'department_unavailable');
+        $this->assertFalse($DB->record_exists('local_supportdesk_tickets', []));
+        $this->assertFalse($DB->record_exists('local_supportdesk_contacts', []));
+    }
+
     public function test_visitor_email_never_assigns_an_existing_account_or_grants_access(): void {
         global $DB;
         [$intake, $data] = $this->setup_intake();

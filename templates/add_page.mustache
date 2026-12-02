@@ -27,13 +27,14 @@ File documentation for templates/add_page.mustache.
 <input type="hidden" name="sesskey" value="{{sesskey}}">
 <div class="supportdesk-form-fields">
 <div class="form-group mb-3"><label for="ticket_title">{{#str}}ticket_title_label, local_supportdesk{{/str}} *</label><input type="text" id="ticket_title" name="title" class="form-control" required maxlength="255"></div>
-<div class="form-group mb-3"><label for="ticket_category">{{#str}}ticket_department_label, local_supportdesk{{/str}} *</label><select id="ticket_category" name="category_id" class="form-control" required><option value="">{{#str}}select_department_hint, local_supportdesk{{/str}}</option>{{#categories}}<option value="{{id}}">{{title}}</option>{{/categories}}</select></div>
+{{> local_supportdesk/department_field}}
 </div>
+<div data-supportdesk-department-intro class="mb-3" aria-live="polite" {{^department_intro}}hidden{{/department_intro}}>{{{department_intro}}}</div>
 <div class="form-group mb-3"><label for="ticket_description">{{#str}}ticket_description_label, local_supportdesk{{/str}} *</label><textarea id="ticket_description" data-supportdesk-paste aria-describedby="ticket_description-paste-hint" name="description" rows="4" class="form-control" required></textarea><p class="small text-muted mt-1 mb-0" id="ticket_description-paste-hint">{{#str}}paste_image_hint, local_supportdesk{{/str}}</p></div>
 {{> local_supportdesk/priority_choices}}
 {{> local_supportdesk/voice}}
 {{> local_supportdesk/files}}
 <p class="small text-muted">{{#str}}required_fields, local_supportdesk{{/str}}</p>
-<button type="submit" class="btn btn-primary">{{#str}}submit, local_supportdesk{{/str}}</button> <a href="{{return_url}}" class="btn btn-secondary">{{#str}}cancel, local_supportdesk{{/str}}</a>
+<button type="submit" class="btn btn-primary" {{^has_departments}}disabled{{/has_departments}}>{{#str}}submit, local_supportdesk{{/str}}</button> <a href="{{return_url}}" class="btn btn-secondary">{{#str}}cancel, local_supportdesk{{/str}}</a>
 </form></div>
 {{#js}}require(['local_supportdesk/forms'], function(module) { module.init(); });{{/js}}

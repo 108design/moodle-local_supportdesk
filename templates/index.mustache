@@ -23,6 +23,7 @@ File documentation for templates/index.mustache.
 {{! Derived from learn-ix Academic Ticket System; GPL-3.0-or-later. Modified 2026-10-03 by 108design: native Moodle UI. }}
 
 <div class="supportdesk ats-container">
+{{#department_confirmation}}<div class="supportdesk-department-confirmation mb-4">{{{department_confirmation}}}</div>{{/department_confirmation}}
     <div class="supportdesk-toolbar mb-3">
         <h2 class="h4 mb-0">{{ticket_list_heading}} {{{contexthelp}}}</h2>
         <div><label class="sr-only visually-hidden" for="ticketSearch">{{#str}}search_placeholder, local_supportdesk{{/str}}</label><input type="search" id="ticketSearch" class="form-control" placeholder="{{#str}}search_placeholder, local_supportdesk{{/str}}"></div>

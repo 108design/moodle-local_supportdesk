@@ -112,6 +112,19 @@ class notifications {
             $message->contexturl = $a->url;
             $message->contexturlname = get_string('view_ticket', 'local_supportdesk');
             try {
+                if (!$toowner && static::native_email_destination($user, $message->name) !== '') {
+                    try {
+                        department_mail::apply($message, (int)$ticket->id, $event, $reply);
+                    } catch (\Throwable $e) {
+                        // Keep the native summary deliverable if preparing a full-content attachment fails.
+                        debugging('Support Desk full-content email preparation failed', DEBUG_DEVELOPER);
+                        $notice = get_string('department_mail_archive_failed', 'local_supportdesk');
+                        $message->set_additional_content('email', [
+                            'fullmessage' => ['footer' => "\n\n" . $notice],
+                            'fullmessagehtml' => ['footer' => \html_writer::tag('p', s($notice))],
+                        ]);
+                    }
+                }
                 if (message_send($message)) {
                     $destination = static::native_email_destination($user, $message->name);
                     if ($destination !== '') {$maildestinations[$destination] = true;}

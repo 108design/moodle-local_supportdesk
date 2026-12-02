@@ -1,0 +1,37 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+
+    @template local_supportdesk/department_field
+    Department selection shared by signed-in and anonymous intake.
+    @package local_supportdesk
+    @copyright 2026 Andreas Giesen, 108design
+    @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+<div class="form-group mb-3">
+<label for="ticket_category">{{#str}}ticket_department_label, local_supportdesk{{/str}} *</label>
+{{#department_locked}}
+<input id="ticket_category" class="form-control" value="{{locked_department.title}}" readonly aria-describedby="department-locked-hint">
+<input type="hidden" name="category_id" value="{{locked_department.id}}">
+<p id="department-locked-hint" class="small text-muted mt-1 mb-0">{{#str}}department_locked_hint, local_supportdesk{{/str}}</p>
+{{/department_locked}}
+{{^department_locked}}
+<select id="ticket_category" name="category_id" class="form-control" required>
+<option value="">{{#str}}select_department_hint, local_supportdesk{{/str}}</option>
+{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{title}}</option>{{/categories}}
+</select>
+{{/department_locked}}
+{{^has_departments}}<p class="alert alert-info mt-2">{{#str}}department_none_available, local_supportdesk{{/str}}</p>{{/has_departments}}
+</div>

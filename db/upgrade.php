@@ -100,5 +100,33 @@ function xmldb_local_supportdesk_upgrade($oldversion) {
         }
         upgrade_plugin_savepoint(true, 2026100505, 'local', 'supportdesk');
     }
+    if ($oldversion < 2026120200) {
+        global $DB;
+        $table = new xmldb_table('local_supportdesk_categories');
+        $field = new xmldb_field('loginrequired', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, 0, 'color');
+        if (!$DB->get_manager()->field_exists($table, $field)) {
+            $DB->get_manager()->add_field($table, $field);
+        }
+        // Existing departments keep the site's visitor policy until explicitly restricted.
+        upgrade_plugin_savepoint(true, 2026120200, 'local', 'supportdesk');
+    }
+    if ($oldversion < 2026120201) {
+        global $DB;
+        $table = new xmldb_table('local_supportdesk_categories');
+        foreach (['intro', 'confirmation'] as $name) {
+            $field = new xmldb_field($name, XMLDB_TYPE_TEXT, null, null, null);
+            if (!$DB->get_manager()->field_exists($table, $field)) {
+                $DB->get_manager()->add_field($table, $field);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026120201, 'local', 'supportdesk');
+    }
+    if ($oldversion < 2026120202) {
+        global $DB;
+        $table = new xmldb_table('local_supportdesk_categories');
+        $field = new xmldb_field('emailfullcontent', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, 0);
+        if (!$DB->get_manager()->field_exists($table, $field)) {$DB->get_manager()->add_field($table, $field);}
+        upgrade_plugin_savepoint(true, 2026120202, 'local', 'supportdesk');
+    }
     return true;
 }

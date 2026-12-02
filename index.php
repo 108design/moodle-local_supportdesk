@@ -171,6 +171,7 @@ if ($page < $totalpages - 1) {
 }
 
 $templatedata = [
+    'department_confirmation' => \local_supportdesk\local\department_content::take_confirmation(),
     'user_name'             => fullname($USER),
     'currentyear'           => date('Y'),
     'ticket_list_heading'   => get_string($teamview ? 'team_tickets' : ($canmanage ? 'all_tickets' : 'my_tickets'), 'local_supportdesk'),

@@ -26,6 +26,8 @@
 "/amd/build/attachment_gallery.min.js.map" -export-ignore -export-subst
 "/amd/build/category_alert.min.js" -export-ignore -export-subst
 "/amd/build/category_alert.min.js.map" -export-ignore -export-subst
+"/amd/build/department_content.min.js" -export-ignore -export-subst
+"/amd/build/department_content.min.js.map" -export-ignore -export-subst
 "/amd/build/forms.min.js" -export-ignore -export-subst
 "/amd/build/forms.min.js.map" -export-ignore -export-subst
 "/amd/build/photoswipe_core.min.js" -export-ignore -export-subst
@@ -44,6 +46,7 @@
 "/amd/src/admin_help_legacy.js" -export-ignore -export-subst
 "/amd/src/attachment_gallery.js" -export-ignore -export-subst
 "/amd/src/category_alert.js" -export-ignore -export-subst
+"/amd/src/department_content.js" -export-ignore -export-subst
 "/amd/src/forms.js" -export-ignore -export-subst
 "/amd/src/ticket_filter.js" -export-ignore -export-subst
 "/amd/src/urgent_alert.js" -export-ignore -export-subst
@@ -60,6 +63,9 @@
 "/classes/local/admin_help.php" -export-ignore -export-subst
 "/classes/local/attachments.php" -export-ignore -export-subst
 "/classes/local/badges.php" -export-ignore -export-subst
+"/classes/local/department_content.php" -export-ignore -export-subst
+"/classes/local/department_mail.php" -export-ignore -export-subst
+"/classes/local/department_selection.php" -export-ignore -export-subst
 "/classes/local/department_team.php" -export-ignore -export-subst
 "/classes/local/installer.php" -export-ignore -export-subst
 "/classes/local/navigation.php" -export-ignore -export-subst
@@ -100,18 +106,12 @@
 "/entry.php" -export-ignore -export-subst
 "/index.php" -export-ignore -export-subst
 "/lang" -export-ignore -export-subst
-"/lang/ar" export-ignore -export-subst
-"/lang/ar/local_supportdesk.php" export-ignore -export-subst
 "/lang/de" -export-ignore -export-subst
 "/lang/de/local_supportdesk.php" -export-ignore -export-subst
 "/lang/de_du" -export-ignore -export-subst
 "/lang/de_du/local_supportdesk.php" -export-ignore -export-subst
 "/lang/en" -export-ignore -export-subst
 "/lang/en/local_supportdesk.php" -export-ignore -export-subst
-"/lang/es" export-ignore -export-subst
-"/lang/es/local_supportdesk.php" export-ignore -export-subst
-"/lang/fr" export-ignore -export-subst
-"/lang/fr/local_supportdesk.php" export-ignore -export-subst
 "/lib.php" -export-ignore -export-subst
 "/package-lock.json" -export-ignore -export-subst
 "/package.json" -export-ignore -export-subst
@@ -129,6 +129,8 @@
 "/templates/add_page.mustache" -export-ignore -export-subst
 "/templates/attachment.mustache" -export-ignore -export-subst
 "/templates/badge.mustache" -export-ignore -export-subst
+"/templates/department_field.mustache" -export-ignore -export-subst
+"/templates/department_list.mustache" -export-ignore -export-subst
 "/templates/department_statistics.mustache" -export-ignore -export-subst
 "/templates/entry.mustache" -export-ignore -export-subst
 "/templates/error_denied.mustache" -export-ignore -export-subst
@@ -151,6 +153,9 @@
 "/tests" -export-ignore -export-subst
 "/tests/attachments_test.php" -export-ignore -export-subst
 "/tests/baseline_test.php" -export-ignore -export-subst
+"/tests/department_content_test.php" -export-ignore -export-subst
+"/tests/department_mail_test.php" -export-ignore -export-subst
+"/tests/department_selection_test.php" -export-ignore -export-subst
 "/tests/notifications_test.php" -export-ignore -export-subst
 "/tests/public_intake_test.php" -export-ignore -export-subst
 "/tests/reviewer_test.php" -export-ignore -export-subst

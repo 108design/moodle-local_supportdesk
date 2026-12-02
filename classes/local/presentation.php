@@ -37,8 +37,17 @@ class presentation {
             ['v' => (int)get_config('local_supportdesk', 'version')]));
         $PAGE->navbar->add(get_string('pluginname', 'local_supportdesk'), new \moodle_url('/local/supportdesk/index.php'));
         $current = basename($PAGE->url->get_path());
-        if ($current !== 'index.php') {
-            $PAGE->navbar->add(get_string($current === 'add.php' ? 'add_ticket' : ($current === 'add_category.php' ? 'support_departments' : 'viewticket'), 'local_supportdesk'));
+        if ($current === 'add_category.php') {
+            $params = $PAGE->url->params();
+            $isform = !empty($params['editid']) || ($params['action'] ?? '') === 'add';
+            $PAGE->navbar->add(get_string('support_departments', 'local_supportdesk'),
+                $isform ? new \moodle_url('/local/supportdesk/add_category.php') : null);
+            if ($isform) {
+                $PAGE->navbar->add(get_string(!empty($params['editid']) ? 'edit_department' : 'add_new_department',
+                    'local_supportdesk'));
+            }
+        } else if ($current !== 'index.php') {
+            $PAGE->navbar->add(get_string($current === 'add.php' ? 'add_ticket' : 'viewticket', 'local_supportdesk'));
         }
     }
 
@@ -73,7 +82,7 @@ class presentation {
         if (in_array($template, ['index', 'add_page', 'view'], true)) {
             $data['contexthelp'] = admin_help::icon(access::can_manage() && $template !== 'add_page' ? 'handling' : 'tickets');
         } else if ($template === 'add_category') {
-            $data['contexthelp'] = admin_help::icon('handling');
+            $data['contexthelp'] = admin_help::icon('departments');
         }
         $data['allowvoicenotes'] = (bool)get_config('local_supportdesk', 'allowvoicenotes');
         $fallback = '';
@@ -101,6 +110,7 @@ class presentation {
         }
         if (access::can_manage_departments()) {
             $tabs[] = new \tabobject('add_category.php', new \moodle_url('/local/supportdesk/add_category.php'), get_string('support_departments', 'local_supportdesk'));
+            $tabs[array_key_last($tabs)]->linkedwhenselected = $template === 'add_category';
         }
         $current = basename($PAGE->url->get_path());
         echo $OUTPUT->tabtree($tabs, $current === 'view.php' ? 'index.php' : $current);

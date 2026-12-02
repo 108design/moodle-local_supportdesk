@@ -48,7 +48,7 @@ class public_intake {
         } catch (\invalid_parameter_exception $e) {
             throw new \moodle_exception('public_invalid', 'local_supportdesk');
         }
-        $DB->get_record('local_supportdesk_categories', ['id' => (int)$data['category_id']], 'id', MUST_EXIST);
+        department_selection::require_category((int)$data['category_id'], true);
         uploads::validate($files, true);
         $ip = getremoteaddr();
         $lock = \core\lock\lock_config::get_lock_factory('local_supportdesk')->get_lock('public:' . hash('sha256', $ip), 5);

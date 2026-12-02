@@ -63,7 +63,9 @@ final class visitor_mode_test extends \advanced_testcase {
         $this->assertFalse(\local_supportdesk\local\visitor_access::is_activated());
         $this->assertSame('login', $setting->get_setting());
         $this->assertSame('magiclink', get_config('local_supportdesk', 'visitormode'));
-        $this->assertSame(get_string('invalidaccessmode', 'local_supportdesk'), $setting->write_setting('magiclink'));
+        $error = \local_supportdesk\local\visitor_access::availability()['installed']
+            ? 'visitor_unavailable' : 'invalidaccessmode';
+        $this->assertSame(get_string($error, 'local_supportdesk'), $setting->write_setting('magiclink'));
         $this->assertSame('magiclink', get_config('local_supportdesk', 'visitormode'));
         set_config('visitormode', 'anonymous', 'local_supportdesk');
         $this->assertSame('anonymous', $setting->get_setting());

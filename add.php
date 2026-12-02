@@ -29,13 +29,14 @@ defined('MOODLE_INTERNAL') || die();
 
 global $DB, $USER, $PAGE, $OUTPUT, $CFG, $SITE;
 
-\local_supportdesk\local\visitor_access::require_user(new moodle_url('/local/supportdesk/add.php'));
+$selection = \local_supportdesk\local\department_selection::from_request();
+\local_supportdesk\local\visitor_access::require_user($selection->url());
 
 $context = context_system::instance();
 require_capability('local/supportdesk:addticket', $context);
 
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/supportdesk/add.php'));
+$PAGE->set_url($selection->url());
 $PAGE->set_title(get_string('add_ticket', 'local_supportdesk'));
 $PAGE->set_heading(get_string('add_ticket', 'local_supportdesk'));
 $customcss = \local_supportdesk\local\presentation::colours();
@@ -50,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = required_param('description', PARAM_CLEANHTML);
     $priority = required_param('priority', PARAM_ALPHA);
     \local_supportdesk\local\access::validate_priority($priority);
-    $DB->get_record('local_supportdesk_categories', ['id' => $categoryid], 'id', MUST_EXIST);
+    $selection->submitted_category($categoryid);
     if (trim($title) === '' || core_text::strlen($title) > 255 || trim(strip_tags($description)) === '') {
         throw new \moodle_exception('subjectissuerequired', 'local_supportdesk');
     }
@@ -151,6 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $newticket->id = $ticketid;
         \local_supportdesk\local\notifications::send($newticket, (int)$USER->id, 'new');
+        \local_supportdesk\local\department_content::remember_created((int)$ticketid);
 
         redirect(
             new moodle_url('/local/supportdesk/index.php'),
@@ -161,21 +163,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$categories = $DB->get_records('local_supportdesk_categories');
-$categorieslist = [];
-if ($categories) {
-    foreach ($categories as $cat) {
-        $categorieslist[] = ['id' => $cat->id, 'title' => $cat->title];
-    }
-}
 $templatedata = [
     'title' => get_string('add_ticket', 'local_supportdesk'),
     'sesskey' => sesskey(),
-    'categories' => $categorieslist,
     'priorities' => \local_supportdesk\local\presentation::priority_choices(),
     'action_url' => $PAGE->url->out(false),
     'return_url' => (new moodle_url('/local/supportdesk/index.php'))->out(false),
-];
+] + $selection->context();
+$PAGE->requires->js_call_amd('local_supportdesk/department_content', 'init', [$templatedata['categories']]);
 $sidebars = [];
 $templatedata += ['voice_field' => 'voice_note', 'file_field' => 'attachments[]', 'file_id' => 'file_attachments'];
 \local_supportdesk\local\presentation::page('add_page', $templatedata, $sidebars);
