@@ -11,11 +11,31 @@ to colleagues, and manage the conversation in one place.
 ## Screenshots
 
 <details>
-<summary>View screenshots (4)</summary>
+<summary>View screenshots (8)</summary>
 
 Click a preview to open the full-size screenshot.
 
 <table>
+<tr>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg" width="300" height="91" alt="Ticket overview with global and department statistics blocks"></a><br>
+<sub>Ticket overview with global and department statistics blocks</sub>
+</td>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg" width="300" height="147" alt="Ticket conversation with information and management blocks"></a><br>
+<sub>Ticket conversation with information and management blocks</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg" width="300" height="135" alt="Reply form with internal notes, related tickets and history blocks"></a><br>
+<sub>Reply form with internal notes, related tickets and history blocks</sub>
+</td>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg" width="251" height="180" alt="Site administration settings for access, notifications and staff roles"></a><br>
+<sub>Site administration settings for access, notifications and staff roles</sub>
+</td>
+</tr>
 <tr>
 <td align="center" width="50%" valign="middle">
 <a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg" width="300" height="169" alt="Manage support areas in a separate list"></a><br>
