@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.19.1 (2026120300) - 2026-12-03
+## 1.19.1 (2026120301) - 2026-12-03
 
 - Correct control references and language terminology in contextual help.
 
