@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1 (2026120300) - 2026-12-03
+
+- Correct control references and language terminology in contextual help.
+
 ## 1.5.0 (unreleased)
 
 - Restore team-scoped on-screen urgent ticket alerts and remove an unused overview permission.
