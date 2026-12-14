@@ -74,9 +74,16 @@ class notifications {
             ? [$user->id => $user] : [];
     }
 
+    /**
+     * Notify recipients and return the requester outcome for a support reply only.
+     *
+     * A Moodle message ID confirms submission, not email delivery. A mailbox copy
+     * is independent of the requester and must never change this result.
+     */
     public static function send(\stdClass $ticket, int $actorid, string $event, bool $toowner = false,
-            ?\stdClass $reply = null): void {
-        global $DB;
+            ?\stdClass $reply = null): ?string {
+        global $CFG, $DB;
+        $outcome = $toowner && $event === 'reply' ? 'none' : null;
         $a = (object)['id' => $ticket->id, 'title' => $ticket->title,
             'category' => $DB->get_field('local_supportdesk_categories', 'title', ['id' => $ticket->category_id]) ?: '',
             'url' => (new \moodle_url('/local/supportdesk/view.php', ['id' => $ticket->id]))->out(false)];
@@ -88,12 +95,16 @@ class notifications {
                 && (int)$reply->ticket_id === (int)$ticket->id && (int)$reply->userid === $actorid) {
             $contact = $DB->get_record('local_supportdesk_contacts', ['ticketid' => $ticket->id, 'userid' => 0]);
             if ($contact && validate_email(trim($contact->email))) {
+                $outcome = 'failed';
                 $a->reply = html_to_text($reply->message, 0, false);
                 $a->url = (new \moodle_url('/local/supportdesk/claim.php', ['id' => $ticket->id]))->out(false);
                 try {
                     if (static::deliver_contact(trim($contact->email), $subject,
                             get_string('public_reply_body', 'local_supportdesk', $a), $a->url)) {
                         $maildestinations[\core_text::strtolower(trim($contact->email))] = true;
+                        // Moodle also returns true when outgoing mail has been suppressed.
+                        $outcome = !empty($CFG->noemailever) || email_should_be_diverted(trim($contact->email))
+                            ? 'none' : 'text';
                     } else {debugging('Support Desk contact email delivery failed', DEBUG_DEVELOPER);}
                 } catch (\Throwable $e) {debugging('Support Desk contact email delivery failed', DEBUG_DEVELOPER);}
             }
@@ -125,7 +136,13 @@ class notifications {
                         ]);
                     }
                 }
+                if ($outcome !== null) {
+                    $outcome = 'unconfirmed';
+                }
                 if (message_send($message)) {
+                    if ($outcome !== null) {
+                        $outcome = 'notice';
+                    }
                     $destination = static::native_email_destination($user, $message->name);
                     if ($destination !== '') {$maildestinations[$destination] = true;}
                 }
@@ -139,6 +156,7 @@ class notifications {
                 }
             } catch (\Throwable $e) {debugging('Support Desk fallback email delivery failed', DEBUG_DEVELOPER);}
         }
+        return $outcome;
     }
 
     /** Resolve native email routing; an in-app notification alone never replaces the mailbox copy. */

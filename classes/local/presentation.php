@@ -65,6 +65,18 @@ class presentation {
         return $choices;
     }
 
+    /** Show only stored outcomes. Never infer past delivery from current permissions or ownership. */
+    public static function requester_notice(\stdClass $reply, int $ownerid): string {
+        if ((int)$reply->userid === $ownerid) {
+            return '';
+        }
+        $status = $reply->requesternotice ?? '';
+        if (!in_array($status, ['text', 'notice', 'failed', 'none', 'unconfirmed'], true)) {
+            $status = 'unknown';
+        }
+        return get_string('requesternotice_' . $status, 'local_supportdesk');
+    }
+
     /** Number before a correctly inflected, translated count label. */
     public static function statistics(array $counts): array {
         $rows = [];

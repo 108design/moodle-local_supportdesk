@@ -28,7 +28,10 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Contextual settings help, following the standalone Frontpage panel contract. */
 final class admin_help {
-    private const TOPICS = ['overview', 'delivery', 'tickets', 'handling', 'departments', 'publictickets', 'departmentcontent', 'departmentmail'];
+    private const TOPICS = ['overview', 'delivery', 'tickets', 'handling', 'departments', 'publictickets', 'departmentcontent', 'departmentmail', 'replymail'];
+
+    /** Set by the authorised conversation before the page header is rendered. */
+    private static bool $replymail = false;
     private static array $topics = [];
     private static bool $prepared = false;
 
@@ -54,6 +57,9 @@ final class admin_help {
                 return;
             }
             self::$topics = ['tickets'];
+            if (self::$replymail) {
+                self::$topics[] = 'replymail';
+            }
             if (access::can_manage() || $managedepartments) {
                 self::$topics[] = 'handling';
             }
@@ -94,6 +100,9 @@ final class admin_help {
         }
         if (defined('CLI_SCRIPT') && CLI_SCRIPT) {
             return '';
+        }
+        if ($key === 'replymail') {
+            self::$replymail = true;
         }
         $url = new \moodle_url($PAGE->url);
         $url->param('supportdeskhelp', $key);
@@ -142,11 +151,14 @@ final class admin_help {
         ]);
         $options = '';
         $articles = '';
+        $isoverview = $PAGE->url->get_path() === (new \moodle_url('/local/supportdesk/index.php'))->get_path();
         foreach (self::$topics as $topic) {
+            $activity = $isoverview && in_array($topic, ['tickets', 'handling'], true)
+                ? \html_writer::tag('p', get_string('activityexplanation', 'local_supportdesk')) : '';
             $label = get_string('adminhelp_' . $topic, 'local_supportdesk');
             $options .= \html_writer::tag('option', $label, ['value' => $topic]);
             $articles .= \html_writer::tag('article', \html_writer::tag('h3', $label, ['class' => 'h5', 'tabindex' => '-1'])
-                . get_string('adminhelp_' . $topic . '_article', 'local_supportdesk'), [
+                . get_string('adminhelp_' . $topic . '_article', 'local_supportdesk') . $activity, [
                     'data-supportdesk-help-article' => $topic, 'hidden' => 'hidden',
                 ]);
         }

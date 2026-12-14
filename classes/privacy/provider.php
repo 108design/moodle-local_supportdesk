@@ -44,7 +44,7 @@ class provider implements \core_privacy\local\metadata\provider,
     public static function get_metadata(collection $collection): collection {
         $fields = [
             'tickets' => ['userid', 'created_by', 'assigned_to', 'title', 'description', 'ip_address', 'created_at', 'updated_at'],
-            'replies' => ['userid', 'ticket_id', 'message', 'created_at'],
+            'replies' => ['userid', 'ticket_id', 'message', 'created_at', 'requesternotice'],
             'comments' => ['userid', 'ticketid', 'content', 'created_at'],
             'logs' => ['userid', 'ticketid', 'actionname', 'oldvalue', 'newvalue', 'timemodified'],
             'feedback' => ['userid', 'ticketid', 'rating', 'comment', 'created_at'],

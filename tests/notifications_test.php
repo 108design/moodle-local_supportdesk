@@ -151,7 +151,7 @@ final class notifications_test extends \advanced_testcase {
         notifications::send($ticket, $owner->id, 'new');
         $this->assertCount(3, $sink->get_messages());
         set_config('support_email', $owner->email, 'local_supportdesk');
-        notifications::send($ticket, $agent->id, 'reply', true);
+        $this->assertSame('notice', notifications::send($ticket, $agent->id, 'reply', true));
         $this->assertCount(4, $sink->get_messages());
         set_config('support_email', $agent->email, 'local_supportdesk');
         notifications::send($ticket, $agent->id, 'new');
@@ -170,7 +170,7 @@ final class notifications_test extends \advanced_testcase {
         set_config('support_email', 'central@example.com', 'local_supportdesk');
         set_config('copyallsupportemail', 0, 'local_supportdesk');
         $reply = (object)['ticket_id' => $ticket->id, 'userid' => $agent->id, 'message' => '<p>Public staff answer</p>'];
-        notifications::send($ticket, $agent->id, 'reply', true, $reply);
+        $this->assertSame('text', notifications::send($ticket, $agent->id, 'reply', true, $reply));
         $this->assertCount(1, $sink->get_messages());
         $mail = $sink->get_messages()[0];
         $this->assert_ticket_link($mail, '/local/supportdesk/claim.php', (int)$ticket->id);
@@ -185,8 +185,30 @@ final class notifications_test extends \advanced_testcase {
         set_config('support_email', 'VISITOR@example.com', 'local_supportdesk');
         notifications::send($ticket, $agent->id, 'reply', true, $reply);
         $this->assertCount(4, $sink->get_messages());
-        notifications::send($ticket, $agent->id, 'reply', true);
+        $this->assertSame('none', notifications::send($ticket, $agent->id, 'reply', true));
         $this->assertCount(5, $sink->get_messages()); // Mailbox event only; no guest reply without exact content.
+        $sink->close();
+    }
+
+    /** The department option and the mailbox copy cannot send support text to a linked requester. */
+    public function test_requester_notice_is_independent_of_team_mail(): void {
+        global $DB;
+        [$ticket, $owner, $agent, $sink] = $this->email_fixture();
+        $DB->set_field('local_supportdesk_categories', 'emailfullcontent', 1, ['id' => $ticket->category_id]);
+        set_config('support_email', 'central@example.com', 'local_supportdesk');
+        $reply = (object)['ticket_id' => $ticket->id, 'userid' => $agent->id, 'message' => 'Private reply content'];
+        $this->assertSame('notice', notifications::send($ticket, $agent->id, 'reply', true, $reply));
+        $this->assertCount(2, $sink->get_messages());
+        foreach ($sink->get_messages() as $email) {
+            $this->assertStringNotContainsString('Private reply content', quoted_printable_decode($email->body));
+        }
+        $reply->requesternotice = 'text';
+        $this->assertSame(get_string('requesternotice_text', 'local_supportdesk'),
+            \local_supportdesk\local\presentation::requester_notice($reply, (int)$owner->id));
+        $this->assertSame('', \local_supportdesk\local\presentation::requester_notice($reply, (int)$agent->id));
+        unset($reply->requesternotice);
+        $this->assertSame(get_string('requesternotice_unknown', 'local_supportdesk'),
+            \local_supportdesk\local\presentation::requester_notice($reply, (int)$owner->id));
         $sink->close();
     }
 

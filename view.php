@@ -165,7 +165,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $a->new = local_supportdesk_get_status_str($newstatus);
             $logmessage = get_string('log_status_changed_from_to', 'local_supportdesk', $a);
             local_supportdesk_log_action($id, $USER->id, $logmessage, $oldstatus, $newstatus);
-            \local_supportdesk\local\notifications::send($ticketrecord, (int)$USER->id, 'reply', !$isowner, $reply);
+            $outcome = \local_supportdesk\local\notifications::send($ticketrecord, (int)$USER->id, 'reply', !$isowner, $reply);
+            if ($outcome !== null && $replyid) {
+                $DB->set_field('local_supportdesk_replies', 'requesternotice', $outcome, ['id' => $replyid]);
+            }
         }
         redirect($PAGE->url);
     }
@@ -295,7 +298,8 @@ foreach ($repliesrecords as $r) {
         $canspectkt = has_capability('local/supportdesk:specialist', $context, $r->userid);
         $isasgnd = !empty($ticketrecord->assigned_to) && $r->userid == $ticketrecord->assigned_to;
 
-        if ($canmngtkt || $canspectkt || $isasgnd) {
+        if ((int)$r->userid !== (int)$ticketrecord->userid
+                && ($r->requesternotice !== null || $canmngtkt || $canspectkt || $isasgnd)) {
             $ismanagerreply = true;
         }
     }
@@ -320,6 +324,8 @@ foreach ($repliesrecords as $r) {
         'message' => format_text($r->message, FORMAT_HTML),
         'time' => \local_supportdesk\local\presentation::date($r->created_at),
         'is_manager_reply' => $ismanagerreply,
+        'requesternotice' => $showadminpanel && !$isowner
+            ? \local_supportdesk\local\presentation::requester_notice($r, (int)$ticketrecord->userid) : '',
         'has_reply_attachments' => !empty($rattachments),
         'reply_attachments' => $rattachments,
     ];
@@ -498,6 +504,7 @@ $templatedata = [
     'feedback_data' => $feedbackdata,
     'rating_options' => [['val' => 5], ['val' => 4], ['val' => 3], ['val' => 2], ['val' => 1]],
     'replies' => $repliesdata,
+    'replymailhelp' => $showadminpanel && !$isowner ? \local_supportdesk\local\admin_help::icon('replymail') : '',
     'has_manage_capability' => $showadminpanel,
     'can_move_ticket' => $canmoveticket,
     'categories' => $catlist,

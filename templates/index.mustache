@@ -39,8 +39,21 @@ File documentation for templates/index.mustache.
                 <th scope="col" class="supportdesk-actions">{{#str}}actions, local_supportdesk{{/str}}</th>
             </tr></thead><tbody>
             {{#tickets}}<tr data-ticket-row>
-                <td class="text-nowrap">#{{id}}</td><td><a href="{{view_url}}" data-ticket-link>{{title}}</a><div class="small text-muted">{{created_at}}</div></td>
-                <td>{{#status_badge}}{{> local_supportdesk/badge}}{{/status_badge}}{{#is_action_needed}}<div class="small">{{#str}}action_needed_hint, local_supportdesk{{/str}}</div>{{/is_action_needed}}</td>
+                <td class="text-nowrap">#{{id}}</td>
+                <td>
+                    <a href="{{view_url}}" data-ticket-link>{{title}}</a>
+                    <div class="small text-muted">
+                        {{#str}}ticketcreated, local_supportdesk{{/str}}<span class="d-none d-md-inline"> · </span>
+                        <span class="d-block d-md-inline">{{created_at}}</span>
+                    </div>
+                    <div class="small text-muted d-md-none mt-1">
+                        {{#str}}lastactivity, local_supportdesk{{/str}}
+                        <span class="d-block">{{lastactivity}}</span>
+                    </div>
+                </td>
+                <td>{{#status_badge}}{{> local_supportdesk/badge}}{{/status_badge}}
+                    <div class="small text-muted d-none d-md-block">{{#str}}lastactivity, local_supportdesk{{/str}} · {{lastactivity}}</div>
+                    {{#is_action_needed}}<div class="small">{{#str}}action_needed_hint, local_supportdesk{{/str}}</div>{{/is_action_needed}}</td>
                 <td>{{#category_badge}}{{> local_supportdesk/badge}}{{/category_badge}}</td><td>{{#priority_badge}}{{> local_supportdesk/badge}}{{/priority_badge}}</td>{{#show_assignment_column}}<td>{{assigned_to}}</td>{{/show_assignment_column}}
                 <td class="supportdesk-actions" data-no-row-link><a href="{{view_url}}" class="supportdesk-action-link" title="{{#str}}view_ticket, local_supportdesk{{/str}}" aria-label="{{#str}}view_ticket, local_supportdesk{{/str}} #{{id}}"><i class="fa fa-sign-in" aria-hidden="true"></i></a></td>
             </tr>{{/tickets}}

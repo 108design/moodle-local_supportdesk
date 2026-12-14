@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.20.0 (unreleased)
+
+- Show when each ticket was created and when it last received a reply or changed status.
+- Show staff how the requester was notified about each new reply.
+- Use “Requester” for the person who submitted the ticket and correct the prompt to review their reply.
+
 ## 1.19.1 (2026120301) - 2026-12-03
 
 - Correct control references and language terminology in contextual help.
@@ -44,7 +50,7 @@
 # 0.6.1-beta — 2026-10-03
 
 - Staff notification order: active department team, otherwise explicitly assigned ticket staff, otherwise support mailbox.
-- Mailbox is a fallback only, with no extra copy for assigned teams/staff or fallback for customer-facing replies.
+- Mailbox is a fallback only, with no extra copy for assigned teams/staff or fallback for replies to requesters.
 - Default mailbox uses Moodle supportemail, otherwise blank; recommend configuring a fallback in DE/EN settings.
 - Replace only the former noreply@example.com placeholder on upgrade; preserve configured mailboxes and explicit blanks.
 - Describe fallback email data in Privacy API metadata; no mailbox account or additional access is created.
@@ -59,7 +65,7 @@
 
 - Multiple Support-role members per department, native notification routing and membership-filtered urgent alerts.
 
-- New tickets/customer replies/department moves notify only the relevant team; staff replies notify the customer.
+- New tickets, requester replies and department moves notify the relevant team. Staff replies notify the requester.
 
 - Empty teams have no staff fallback; membership does not restrict staff ticket visibility.
 
@@ -145,7 +151,7 @@ registering an anonymous AMD module. Normal versioned upgrade; no schema or role
 
 
 
-Independent GPL v3-or-later customer support fork of Academic Ticket System 3.2.1.
+Independent GPL v3-or-later support desk fork of Academic Ticket System 3.2.1.
 
 
 

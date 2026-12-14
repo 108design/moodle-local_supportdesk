@@ -176,3 +176,5 @@
 "/tools/verify-ticket-row.mjs" -export-ignore -export-subst
 "/version.php" -export-ignore -export-subst
 "/view.php" -export-ignore -export-subst
+"/classes/local/ticket_activity.php" -export-ignore -export-subst
+"/tests/ticket_activity_test.php" -export-ignore -export-subst

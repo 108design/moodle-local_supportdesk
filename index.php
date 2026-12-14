@@ -82,6 +82,7 @@ if (!empty($assignedusersids)) {
 }
 
 $ticketsdata = [];
+$lastactivity = \local_supportdesk\local\ticket_activity::latest($tickets);
 
 foreach ($tickets as $ticket) {
     $isactionneeded = $ticket->status === 'student reply' && \local_supportdesk\local\access::can_manage_ticket($ticket);
@@ -103,6 +104,7 @@ foreach ($tickets as $ticket) {
         'status'           => $statustranslated,
         'category_title'   => $ticket->category_title ?: get_string('general', 'local_supportdesk'),
         'created_at'       => \local_supportdesk\local\presentation::date($ticket->created_at),
+        'lastactivity'     => \local_supportdesk\local\presentation::date($lastactivity[$ticket->id]),
         'status_badge'     => \local_supportdesk\local\badges::status($ticket->status),
         'priority_badge'   => \local_supportdesk\local\badges::priority($ticket->priority),
         'category_badge'   => \local_supportdesk\local\badges::department($ticket->category_title ?: get_string('general', 'local_supportdesk'), $ticket->category_color ?? '#64748b'),

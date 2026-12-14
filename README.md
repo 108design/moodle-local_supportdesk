@@ -65,7 +65,7 @@ Click a preview to open the full-size screenshot.
 - Private tickets with status, priority, assignment and conversation history.
 - Support areas with configurable teams and coloured badges.
 - File attachments, pasted screenshots and optional audio recording.
-- Email and Moodle notifications for customers and support staff.
+- Email and Moodle notifications for requesters and support staff.
 - Ticket statistics and filters for finding requests that need attention.
 - An interface that follows the installed Moodle theme.
 
@@ -170,7 +170,7 @@ the optional global mailbox copy keep their existing content.
 ## Support teams and notifications
 
 Under **Support Desk → Support areas → Edit**, select the active Support-role users
-who belong to each team. New tickets, customer replies and tickets moved to a
+who belong to each team. New tickets, requester replies and tickets moved to a
 support area notify its active team.
 
 If no active team is configured, notifications go to the ticket's assigned active
@@ -180,8 +180,17 @@ reach someone. Guest reply emails use this address as Reply-To when configured.
 Replies to those emails are not currently imported into tickets; continue in the
 ticket system after login and association. This email address does not itself grant access to tickets. The optional **Send all tickets to this address as well** setting is disabled by default. Enable it to copy every ticket notification, including staff replies, to the mailbox while retaining normal recipient routing. An empty or invalid address receives no copy. The additional copy is omitted if the same address already receives the native Moodle email for that event, including permitted notification-email overrides. In-app-only notifications do not suppress the copy.
 
-Staff replies notify the ticket owner. Moodle notification preferences apply;
-users do not receive notifications for their own actions. Team membership controls
+In the conversation, staff can see how Support Desk notified the requester
+about each reply. For tickets without a linked account, the email includes the
+reply text without attachments. Once the requester links an account, Moodle
+sends a notification with ticket details and a link. The reply text stays in the
+ticket. Notification preferences determine whether Moodle also emails the notice.
+
+The label records what Support Desk handed over for sending. It cannot confirm
+receipt. Older replies have no delivery record. The full email option for support
+areas applies only to staff notifications.
+
+Users do not receive notifications for their own actions. Team membership controls
 notification routing, while the Support role controls ticket access.
 
 ## Site settings and display

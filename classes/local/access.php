@@ -30,6 +30,9 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Shared ticket and attachment authorisation. */
 class access {
+    /** @var string[] Canonical values stored in tickets and status change logs. */
+    public const STATUSES = ['open', 'in progress', 'admin reply', 'student reply', 'closed'];
+
     public static function require_enabled(): void {
         if (get_config('local_supportdesk', 'enabled') === '0') {
             throw new \moodle_exception('disabled', 'local_supportdesk');
@@ -167,7 +170,7 @@ class access {
     }
 
     public static function validate_status(string $status): void {
-        if (!in_array($status, ['open', 'in progress', 'admin reply', 'student reply', 'closed'], true)) {
+        if (!in_array($status, self::STATUSES, true)) {
             throw new \moodle_exception('invalidstatus', 'local_supportdesk');
         }
     }
