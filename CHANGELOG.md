@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.20.0 (unreleased)
+## 1.20.0 (2026121400) - 2026-12-14
 
 - Show when each ticket was created and when it last received a reply or changed status.
 - Show staff how the requester was notified about each new reply.
