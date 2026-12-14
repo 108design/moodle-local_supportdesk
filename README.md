@@ -18,42 +18,42 @@ Click a preview to open the full-size screenshot.
 <table>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-tickets.jpg" width="300" height="91" alt="Ticket overview with global and department statistics blocks"></a><br>
-<sub>Ticket overview with global and department statistics blocks</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png" width="300" height="225" alt="Ticket overview with creation dates, last activity and department totals"></a><br>
+<sub>Ticket overview with creation dates, last activity and department totals</sub>
 </td>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket01.jpg" width="300" height="147" alt="Ticket conversation with information and management blocks"></a><br>
-<sub>Ticket conversation with information and management blocks</sub>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-desk-ticket02.jpg" width="300" height="135" alt="Reply form with internal notes, related tickets and history blocks"></a><br>
-<sub>Reply form with internal notes, related tickets and history blocks</sub>
-</td>
-<td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/sd-settings-1.1.0-new.jpg" width="251" height="180" alt="Site administration settings for access, notifications and staff roles"></a><br>
-<sub>Site administration settings for access, notifications and staff roles</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/02-conversation.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/02-conversation.png" width="300" height="225" alt="Ticket conversation and controls for the support team"></a><br>
+<sub>Ticket conversation and controls for the support team</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-areas.jpg" width="300" height="169" alt="Manage support areas in a separate list"></a><br>
-<sub>Manage support areas in a separate list</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/03-requester.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/03-requester.png" width="300" height="225" alt="The same conversation as the requester sees it"></a><br>
+<sub>The same conversation as the requester sees it</sub>
 </td>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-area-settings.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-area-settings.jpg" width="152" height="180" alt="Configure area access, guidance, confirmation text and full-content email"></a><br>
-<sub>Configure area access, guidance, confirmation text and full-content email</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/04-detail.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/04-detail.png" width="300" height="225" alt="Support replies with email and Moodle notification details"></a><br>
+<sub>Support replies with email and Moodle notification details</sub>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-request-form.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-request-form.jpg" width="247" height="180" alt="A direct request form locked to its support area"></a><br>
-<sub>A direct request form locked to its support area</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/05-admin-settings.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/05-admin-settings.png" width="300" height="225" alt="Site settings for team visibility, voice messages and ticket access"></a><br>
+<sub>Site settings for team visibility, voice messages and ticket access</sub>
 </td>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-confirmation.jpg"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/support-confirmation.jpg" width="300" height="169" alt="Area confirmation text after a successful request"></a><br>
-<sub>Area confirmation text after a successful request</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/06-admin-notifications.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/06-admin-notifications.png" width="300" height="225" alt="Fallback support email address and copies of ticket notifications"></a><br>
+<sub>Fallback support email address and copies of ticket notifications</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/07-department.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/07-department.png" width="300" height="225" alt="Department settings for full email content, direct links and team members"></a><br>
+<sub>Department settings for full email content, direct links and team members</sub>
+</td>
+<td align="center" width="50%" valign="middle">
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/08-department-form.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/08-department-form.png" width="300" height="225" alt="Guidance for people requesting access to a course"></a><br>
+<sub>Guidance for people requesting access to a course</sub>
 </td>
 </tr>
 </table>
