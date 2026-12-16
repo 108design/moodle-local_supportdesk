@@ -18,8 +18,8 @@ Click a preview to open the full-size screenshot.
 <table>
 <tr>
 <td align="center" width="50%" valign="middle">
-<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png" width="300" height="225" alt="Ticket overview with creation dates, last activity and department totals"></a><br>
-<sub>Ticket overview with creation dates, last activity and department totals</sub>
+<a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/01-overview.png" width="300" height="225" alt="Search tickets and change their status directly in the list"></a><br>
+<sub>Search tickets and change their status directly in the list</sub>
 </td>
 <td align="center" width="50%" valign="middle">
 <a href="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/02-conversation.png"><img src="https://raw.githubusercontent.com/108design/moodle-local_supportdesk/main/docs/screenshots/02-conversation.png" width="300" height="225" alt="Ticket conversation and controls for the support team"></a><br>
