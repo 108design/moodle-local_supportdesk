@@ -46,7 +46,7 @@ $string['add_ticket'] = 'New ticket';
 $string['add_to_navbar'] = 'Add to navigation bar';
 $string['add_to_navbar_desc'] = 'If enabled, a link to the ticket system will be added to the primary navigation menu.';
 $string['admin_alert_body'] = '<p>Urgent support ticket from {$a->firstname}: {$a->title}</p><p>Department: {$a->category}</p><p><a href="{$a->url}">View ticket</a></p>';
-$string['admin_alert_subject'] = 'Urgent ticket #{$a->id}: {$a->title}';
+$string['admin_alert_subject'] = 'Urgent ticket {$a->id} – {$a->title}';
 $string['admin_only_label'] = 'Administrative controls';
 $string['all_rights_reserved'] = 'Original author';
 $string['all_tickets'] = 'Support tickets';
@@ -107,13 +107,13 @@ $string['description_placeholder'] = 'Explain the issue in detail...';
 $string['disabled'] = 'Support Desk is disabled.';
 $string['drag_drop_hint'] = 'Drag and drop files here or click to upload';
 $string['edit_department'] = 'Edit support department';
-$string['email_confirm_body'] = '<p>Hello {$a->firstname},</p><p>We received your ticket #{$a->id} regarding {$a->title}.</p><p>Department: {$a->category}<br>status: {$a->status}<br>date: {$a->date}</p><p><a href="{$a->url}">View ticket</a></p><p>Your support team at {$a->site}</p>';
+$string['email_confirm_body'] = '<p>Hello {$a->firstname},</p><p>We received your ticket {$a->id} regarding {$a->title}.</p><p>Department: {$a->category}<br>status: {$a->status}<br>date: {$a->date}</p><p><a href="{$a->url}">View ticket</a></p><p>Your support team at {$a->site}</p>';
 $string['email_confirm_body_plain'] = 'Hello {$a->firstname},
-We received your ticket #{$a->id} regarding {$a->title}.
+We received your ticket {$a->id} regarding {$a->title}.
 Status: {$a->status}
 {$a->url}
 Your support team at {$a->site}';
-$string['email_confirm_subject'] = 'Ticket #{$a->id} received: {$a->title}';
+$string['email_confirm_subject'] = 'Ticket {$a->id} received – {$a->title}';
 $string['enable'] = 'Enable system';
 $string['enable_desc'] = 'If enabled, users can create and view tickets.';
 $string['erasedticket'] = 'Erased ticket';
@@ -153,7 +153,7 @@ $string['no_internal_notes'] = 'No internal notes yet.';
 $string['no_recent_tickets'] = 'No other tickets.';
 $string['no_replies_hint'] = 'You can add a reply below.';
 $string['no_replies_message'] = 'There are no replies yet.';
-$string['no_search_results'] = 'No matching tickets on this page.';
+$string['no_search_results'] = 'No tickets match your search in this view.';
 $string['no_tickets'] = 'No tickets available.';
 $string['no_tickets_desc'] = 'You have not created any tickets yet.';
 $string['no_tickets_message'] = 'There are no tickets yet.';
@@ -203,8 +203,8 @@ $string['rolespecialist'] = 'Support';
 $string['rolespecialistdescription'] = 'Handles department support tickets and support workflow.';
 $string['save_department'] = 'Save support department';
 $string['save_note'] = 'Save note';
-$string['search_page_hint'] = 'Search filters the tickets displayed on this page.';
-$string['search_placeholder'] = 'Search by ID or subject';
+$string['search_page_hint'] = 'Search covers all pages in the selected view.';
+$string['search_placeholder'] = 'Search tickets';
 $string['search_user_placeholder'] = 'Search name, email or username';
 $string['secondary_color'] = 'Secondary colour';
 $string['secondary_color_desc'] = 'Used for gradients, accents, and secondary UI elements.';
@@ -300,8 +300,8 @@ $string['date_format'] = '%d %b %Y, %H:%M';
 
 $string['stats_total_one'] = 'ticket in total';
 $string['stats_total_many'] = 'tickets in total';
-$string['stats_open_one'] = 'open ticket';
-$string['stats_open_many'] = 'open tickets';
+$string['stats_open_one'] = 'active ticket';
+$string['stats_open_many'] = 'active tickets';
 $string['stats_closed_one'] = 'closed ticket';
 $string['stats_closed_many'] = 'closed tickets';
 
@@ -327,10 +327,10 @@ $string['department_team'] = 'Support team';
 $string['department_team_help'] = 'Choose active users with the system support role. They receive notifications for this department. When team restrictions are enabled, they can also manage its tickets.';
 $string['department_team_empty'] = 'No eligible people yet. Assign the support role at system level to the people you want to select.';
 $string['invalidteammember'] = 'The team contains a person without an active system-level support role.';
-$string['notify_new'] = 'New support ticket #{$a->id}: {$a->title}';
-$string['notify_reply'] = 'New reply to ticket #{$a->id}: {$a->title}';
-$string['notify_moved'] = 'Ticket #{$a->id} moved to your department: {$a->title}';
-$string['notify_body'] = 'Ticket #{$a->id}: {$a->title}
+$string['notify_new'] = 'New support ticket {$a->id} – {$a->title}';
+$string['notify_reply'] = 'New reply to ticket {$a->id} – {$a->title}';
+$string['notify_moved'] = 'Ticket {$a->id} moved to your department – {$a->title}';
+$string['notify_body'] = 'Ticket {$a->id}: {$a->title}
 Department: {$a->category}
 
 Open ticket: {$a->url}';
@@ -376,7 +376,7 @@ $string['public_claim_help'] = 'Link the ticket created in this browser to your 
 $string['public_claim_failed'] = 'This ticket cannot be linked to this account. Use the same browser and a confirmed account with the submitted email address within 24 hours.';
 $string['public_claim_retry'] = 'Check linking again';
 $string['public_spam_protection'] = 'Spam protection by Cloudflare Turnstile';
-$string['public_reply_body'] = 'Support has replied to your ticket #{$a->id} “{$a->title}”:
+$string['public_reply_body'] = 'Support has replied to your ticket {$a->id} “{$a->title}”:
 
 {$a->reply}
 
@@ -496,3 +496,40 @@ $string['adminhelp_departmentmail_article'] = '<p>"Email full ticket content and
 $string['privacy:metadata:department_email'] = 'When enabled for a support department, authorised staff email notifications include the request text, current requester reply, contact name and email address, and attachments.';
 
 $string['create_department'] = 'Add new department';
+$string['ticketviewactive'] = 'Active';
+$string['ticketviewarchive'] = 'Archive';
+$string['ticketviewall'] = 'All';
+$string['ticketviews'] = 'Ticket views';
+$string['defaultview'] = 'Default ticket view';
+$string['defaultview_desc'] = 'Choose which tickets people see when they open the overview. They can switch views at any time.';
+$string['ticketquery'] = 'Search tickets';
+$string['searchin'] = 'Search in';
+$string['searchtext'] = 'Ticket text and ID';
+$string['searchreplies'] = 'Replies';
+$string['filterany'] = 'Any';
+$string['searchbarfilters'] = 'Filters';
+$string['searchbardisplay'] = 'Display';
+$string['searchbarreset'] = 'Reset filters';
+$string['searchbarremove'] = 'Remove filter “{$a}”';
+$string['searchbarloading'] = 'Loading results …';
+$string['searchbarerror'] = 'Could not update the results. Submit the search again.';
+$string['resultone'] = '{$a} ticket';
+$string['resultmany'] = '{$a} tickets';
+$string['adminhelp_search'] = 'Finding and archiving tickets';
+$string['adminhelp_search_help'] = 'Search covers every page in this view. Use the priority filter to find high-priority tickets. Closed tickets move to the archive.';
+$string['adminhelp_search_article'] = '<p>“Active” shows tickets that are still open or being handled. Closing a ticket moves it to “Archive”. Reopening it returns it to “Active”. “All” includes both views. The archive keeps the conversation and attachments.</p><p>Search checks the subject, issue, replies and ticket ID on every page in the selected view. Enter #123 for an exact ticket ID. Use “Search in” to limit the search to one field. Searching for “high” finds that word in ticket text. To find high-priority tickets, choose “High” under “Priority”. Internal notes are excluded.</p><p>Combine filters to narrow the results. Remove a single selection with × or use “Reset filters” to clear the search in this view. In the support team’s statistics, select a count to see the tickets it includes. This clears the previous search.</p>';
+$string['ticketnumbercolumn'] = 'No.';
+$string['ticketreference'] = 'Ticket {$a}';
+$string['viewticketnumber'] = 'View ticket {$a}';
+$string['changepriority'] = 'Change priority';
+$string['savepriority'] = 'Save priority';
+$string['logpriority'] = 'Priority changed from {$a->old} to {$a->new}.';
+$string['removeassignment'] = 'Remove assignment';
+$string['assigntome'] = 'Assign to me';
+$string['searchpeople'] = 'Search by name';
+$string['editconflict'] = 'This ticket has changed. Check the current values before trying again.';
+$string['editfailed'] = 'Could not confirm the change. Reload the list to check the ticket.';
+$string['editsaved'] = 'Change saved.';
+$string['confirmmove'] = 'Move this ticket? The new team may receive a notification and access to the ticket.';
+$string['quickedithelp'] = 'In the list, select a value with an arrow to change the status, priority, department or assignment. Changes take effect immediately. Moving a ticket requires confirmation and can notify the new team. A ticket may disappear from your view if it no longer matches the filters or you lose access. In the ticket management panel, use the save button beside the priority to apply a change.';
+$string['changepriority_help'] = 'Saving a priority adds an entry to the ticket history. It does not change the ticket status or send a reply.';

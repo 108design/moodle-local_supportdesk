@@ -23,7 +23,16 @@ File documentation for templates/view.mustache.
 {{! Derived from learn-ix Academic Ticket System; GPL-3.0-or-later. Modified 2026-10-03 by 108design: native Moodle UI. }}
 
 <div class="supportdesk ats-container" data-ticket-id="{{ticketid}}">
-<header class="mb-4"><h2 class="h4">#{{ticket.id}} · {{ticket.title}} {{{contexthelp}}}</h2><p class="supportdesk-badges">{{#ticket.status_badge}}{{> local_supportdesk/badge}}{{/ticket.status_badge}}{{#ticket.priority_badge}}{{> local_supportdesk/badge}}{{/ticket.priority_badge}}{{#ticket.category_badge}}{{> local_supportdesk/badge}}{{/ticket.category_badge}}</p></header>
+<header class="mb-4">
+    <h2 class="h4 text-break mb-1">{{ticket.title}} {{{contexthelp}}}</h2>
+    <p class="small text-muted text-break mb-2">
+        <span class="text-nowrap">{{#str}}ticketreference, local_supportdesk, {{ticket.id}}{{/str}}</span> · {{ticket.category}}
+    </p>
+    <p class="supportdesk-badges">
+        {{#ticket.status_badge}}{{> local_supportdesk/badge}}{{/ticket.status_badge}}
+        {{#ticket.priority_badge}}{{> local_supportdesk/badge}}{{/ticket.priority_badge}}
+    </p>
+</header>
 <section class="supportdesk-issue mb-4" aria-labelledby="ticket-description-heading"><h3 class="h5" id="ticket-description-heading">{{#str}}ticket_description_label, local_supportdesk{{/str}}</h3><div class="supportdesk-message">{{{ticket.description}}}</div>
 {{#ticket.has_attachments}}<h4 class="h6 mt-3">{{#str}}attachments_heading, local_supportdesk{{/str}}</h4><ul class="list-unstyled supportdesk-attachments">{{#ticket.attachments}}{{> local_supportdesk/attachment}}{{/ticket.attachments}}</ul>{{/ticket.has_attachments}}</section>
 <section class="mb-4" aria-labelledby="conversation-heading"><h3 class="h5" id="conversation-heading">{{#str}}conversation, local_supportdesk{{/str}} {{{replymailhelp}}}</h3>

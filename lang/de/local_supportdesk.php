@@ -38,7 +38,7 @@ $string['add_ticket'] = 'Neues Ticket';
 $string['add_to_navbar'] = 'In der Navigation anzeigen';
 $string['add_to_navbar_desc'] = 'Zeigt den Support Desk in der Moodle-Hauptnavigation an.';
 $string['admin_alert_body'] = '<p>Dringendes Support-Ticket von {$a->firstname}: {$a->title}</p><p>Support-Bereich: {$a->category}</p><p><a href="{$a->url}">Ticket ansehen</a></p>';
-$string['admin_alert_subject'] = 'Dringendes Ticket #{$a->id}: {$a->title}';
+$string['admin_alert_subject'] = 'Dringendes Ticket {$a->id} – {$a->title}';
 $string['admin_only_label'] = 'Support-Verwaltung';
 $string['all_rights_reserved'] = 'Ursprünglicher Autor';
 $string['all_tickets'] = 'Support-Tickets';
@@ -100,13 +100,13 @@ $string['description_placeholder'] = 'Beschreiben Sie Ihr Anliegen möglichst ge
 $string['disabled'] = 'Der Support Desk ist deaktiviert.';
 $string['drag_drop_hint'] = 'Dateien hier ablegen oder zum Auswählen anklicken';
 $string['edit_department'] = 'Support-Bereich bearbeiten';
-$string['email_confirm_body'] = '<p>Hallo {$a->firstname},</p><p>Ihr Ticket #{$a->id} zu {$a->title} ist eingegangen.</p><p>Support-Bereich: {$a->category}<br>Status: {$a->status}<br>Datum: {$a->date}</p><p><a href="{$a->url}">Ticket ansehen</a></p><p>Ihr Support-Team von {$a->site}</p>';
+$string['email_confirm_body'] = '<p>Hallo {$a->firstname},</p><p>Ihr Ticket {$a->id} zu {$a->title} ist eingegangen.</p><p>Support-Bereich: {$a->category}<br>Status: {$a->status}<br>Datum: {$a->date}</p><p><a href="{$a->url}">Ticket ansehen</a></p><p>Ihr Support-Team von {$a->site}</p>';
 $string['email_confirm_body_plain'] = 'Hallo {$a->firstname},
-Ihr Ticket #{$a->id} zu {$a->title} ist eingegangen.
+Ihr Ticket {$a->id} zu {$a->title} ist eingegangen.
 Status: {$a->status}
 {$a->url}
 Ihr Support-Team von {$a->site}';
-$string['email_confirm_subject'] = 'Ticket #{$a->id} eingegangen: {$a->title}';
+$string['email_confirm_subject'] = 'Ticket {$a->id} eingegangen – {$a->title}';
 $string['enable'] = 'Support Desk aktivieren';
 $string['enable_desc'] = 'Aktiviert Ticket-Seiten und Support Desk-Funktionen.';
 $string['erasedticket'] = 'Gelöschtes Ticket';
@@ -147,7 +147,7 @@ $string['no_internal_notes'] = 'Noch keine internen Notizen.';
 $string['no_recent_tickets'] = 'Keine weiteren Tickets.';
 $string['no_replies_hint'] = 'Sie können unten eine Antwort hinzufügen.';
 $string['no_replies_message'] = 'Es gibt noch keine Antworten.';
-$string['no_search_results'] = 'Keine passenden Tickets auf dieser Seite.';
+$string['no_search_results'] = 'Keine passenden Tickets in dieser Ansicht.';
 $string['no_tickets'] = 'Keine Tickets vorhanden.';
 $string['no_tickets_desc'] = 'Sie haben noch keine Tickets erstellt.';
 $string['no_tickets_message'] = 'Es gibt noch keine Tickets.';
@@ -199,8 +199,8 @@ $string['rolespecialist'] = 'Support';
 $string['rolespecialistdescription'] = 'Bearbeitet Support-Tickets, Antworten, Zuweisungen und Anhänge auf Systemebene.';
 $string['save_department'] = 'Support-Bereich speichern';
 $string['save_note'] = 'Notiz speichern';
-$string['search_page_hint'] = 'Die Suche filtert die Tickets auf dieser Seite.';
-$string['search_placeholder'] = 'ID oder Betreff suchen';
+$string['search_page_hint'] = 'Die Suche umfasst alle Seiten der gewählten Ansicht.';
+$string['search_placeholder'] = 'Tickets durchsuchen';
 $string['search_user_placeholder'] = 'Name, E-Mail oder Nutzername suchen';
 $string['secondary_color'] = 'Sekundärfarbe';
 $string['secondary_color_desc'] = 'Sekundärfarbe im Support Desk.';
@@ -299,8 +299,8 @@ $string['date_format'] = '%d. %b %Y, %H:%M';
 
 $string['stats_total_one'] = 'Ticket insgesamt';
 $string['stats_total_many'] = 'Tickets insgesamt';
-$string['stats_open_one'] = 'offenes Ticket';
-$string['stats_open_many'] = 'offene Tickets';
+$string['stats_open_one'] = 'aktives Ticket';
+$string['stats_open_many'] = 'aktive Tickets';
 $string['stats_closed_one'] = 'geschlossenes Ticket';
 $string['stats_closed_many'] = 'geschlossene Tickets';
 
@@ -326,10 +326,10 @@ $string['department_team'] = 'Support-Team';
 $string['department_team_help'] = 'Wählen Sie aktive Personen mit der systemweiten Rolle Support. Sie erhalten die Meldungen dieses Bereichs. Ist die Teamtrennung aktiv, können sie auch die Tickets des Bereichs bearbeiten.';
 $string['department_team_empty'] = 'Noch keine auswählbaren Personen. Weisen Sie den gewünschten Personen zunächst die Rolle Support auf Systemebene zu.';
 $string['invalidteammember'] = 'Das Team enthält eine Person ohne aktive systemweite Support-Rolle.';
-$string['notify_new'] = 'Neues Support-Ticket #{$a->id}: {$a->title}';
-$string['notify_reply'] = 'Neue Antwort zu Ticket #{$a->id}: {$a->title}';
-$string['notify_moved'] = 'Ticket #{$a->id} dem Bereich zugewiesen: {$a->title}';
-$string['notify_body'] = 'Ticket #{$a->id}: {$a->title}
+$string['notify_new'] = 'Neues Support-Ticket {$a->id} – {$a->title}';
+$string['notify_reply'] = 'Neue Antwort auf Ticket {$a->id} – {$a->title}';
+$string['notify_moved'] = 'Ticket {$a->id} dem Bereich zugewiesen – {$a->title}';
+$string['notify_body'] = 'Ticket {$a->id}: {$a->title}
 Bereich: {$a->category}
 
 Ticket öffnen: {$a->url}';
@@ -375,7 +375,7 @@ $string['public_claim_help'] = 'Ordnen Sie das in diesem Browser erstellte Ticke
 $string['public_claim_failed'] = 'Das Ticket kann diesem Konto nicht zugeordnet werden. Verwenden Sie dasselbe Browserfenster und ein bestätigtes Konto mit der angegebenen E-Mail-Adresse innerhalb von 24 Stunden.';
 $string['public_claim_retry'] = 'Zuordnung erneut prüfen';
 $string['public_spam_protection'] = 'Spam-Schutz durch Cloudflare Turnstile';
-$string['public_reply_body'] = 'Der Support hat auf Ihr Ticket #{$a->id} „{$a->title}“ geantwortet:
+$string['public_reply_body'] = 'Der Support hat auf Ihr Ticket {$a->id} „{$a->title}“ geantwortet:
 
 {$a->reply}
 
@@ -495,3 +495,40 @@ $string['adminhelp_departmentmail_article'] = '<p>„Vollständigen Ticketinhalt
 $string['privacy:metadata:department_email'] = 'Wenn für einen Support-Bereich aktiviert, enthalten E-Mail-Benachrichtigungen an berechtigte Supportmitglieder den Anfragetext, die aktuelle Antwort der anfragenden Person, Kontaktnamen und E-Mail-Adresse sowie Anhänge.';
 
 $string['create_department'] = 'Neuen Bereich anlegen';
+$string['ticketviewactive'] = 'Aktiv';
+$string['ticketviewarchive'] = 'Archiv';
+$string['ticketviewall'] = 'Alle';
+$string['ticketviews'] = 'Ticketansichten';
+$string['defaultview'] = 'Standardansicht für Tickets';
+$string['defaultview_desc'] = 'Legen Sie fest, welche Tickets beim Öffnen der Übersicht erscheinen. Die Ansicht kann jederzeit gewechselt werden.';
+$string['ticketquery'] = 'Tickets durchsuchen';
+$string['searchin'] = 'Suchen in';
+$string['searchtext'] = 'Tickettext und ID';
+$string['searchreplies'] = 'Antworten';
+$string['filterany'] = 'Alle';
+$string['searchbarfilters'] = 'Filter';
+$string['searchbardisplay'] = 'Anzeige';
+$string['searchbarreset'] = 'Filter zurücksetzen';
+$string['searchbarremove'] = 'Filter „{$a}“ entfernen';
+$string['searchbarloading'] = 'Ergebnisse werden geladen …';
+$string['searchbarerror'] = 'Die Ergebnisse konnten nicht aktualisiert werden. Starten Sie die Suche erneut.';
+$string['resultone'] = '{$a} Ticket';
+$string['resultmany'] = '{$a} Tickets';
+$string['adminhelp_search'] = 'Tickets suchen und archivieren';
+$string['adminhelp_search_help'] = 'Die Suche erfasst alle Seiten dieser Ansicht. Für Tickets mit hoher Priorität gibt es den Filter „Priorität“. Geschlossene Tickets erscheinen im Archiv.';
+$string['adminhelp_search_article'] = '<p>„Aktiv“ zeigt alle noch nicht geschlossenen Tickets. Sobald ein Ticket geschlossen wird, erscheint es im „Archiv“. Beim erneuten Öffnen kehrt es zu „Aktiv“ zurück. „Alle“ umfasst beide Ansichten. Gespräche und Anhänge bleiben erhalten.</p><p>Die Suche berücksichtigt Betreff, Anliegen, Antworten und Ticket-ID auf allen Seiten der gewählten Ansicht. Geben Sie für eine genaue Ticket-ID zum Beispiel #123 ein. Unter „Suchen in“ können Sie die Suche auf ein Feld beschränken. Die Eingabe „hoch“ sucht im Tickettext. Für Tickets mit hoher Priorität wählen Sie unter „Priorität“ den Wert „Hoch“. Interne Notizen sind von der Suche ausgeschlossen.</p><p>Sie können mehrere Filter kombinieren. Mit × entfernen Sie eine einzelne Auswahl. „Filter zurücksetzen“ löscht die Suchkriterien in dieser Ansicht. Ein Klick auf eine Zahl in der Statistik des Supportteams öffnet die zugehörigen Tickets und setzt die bisherige Suche zurück.</p>';
+$string['ticketnumbercolumn'] = 'Nr.';
+$string['ticketreference'] = 'Ticket {$a}';
+$string['viewticketnumber'] = 'Ticket {$a} ansehen';
+$string['changepriority'] = 'Priorität ändern';
+$string['savepriority'] = 'Priorität speichern';
+$string['logpriority'] = 'Priorität von „{$a->old}“ auf „{$a->new}“ geändert.';
+$string['removeassignment'] = 'Zuweisung aufheben';
+$string['assigntome'] = 'Mir zuweisen';
+$string['searchpeople'] = 'Nach Namen suchen';
+$string['editconflict'] = 'Das Ticket hat sich inzwischen geändert. Prüfen Sie vor dem nächsten Versuch die aktuellen Werte.';
+$string['editfailed'] = 'Die Änderung konnte nicht bestätigt werden. Laden Sie die Liste neu und prüfen Sie das Ticket.';
+$string['editsaved'] = 'Änderung gespeichert.';
+$string['confirmmove'] = 'Ticket verschieben? Das neue Team kann eine Benachrichtigung und Zugriff auf das Ticket erhalten.';
+$string['quickedithelp'] = 'In der Liste können Sie Status, Priorität, Bereich und Zuständigkeit direkt ändern. Klicken Sie dazu auf einen Wert mit Pfeil. Die Auswahl wird sofort gespeichert. Einen Bereichswechsel bestätigen Sie zuerst, da das neue Team benachrichtigt werden kann. Passt das Ticket danach nicht mehr zum Filter oder entfällt Ihr Zugriff, verschwindet es aus der Liste. In der Ticketverwaltung speichern Sie eine neue Priorität über die Schaltfläche neben dem Auswahlfeld.';
+$string['changepriority_help'] = 'Beim Speichern wird die neue Priorität im Ticketverlauf festgehalten. Der Status bleibt unverändert. Es wird keine Antwort verschickt.';

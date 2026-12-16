@@ -29,6 +29,7 @@ require_once($CFG->libdir . '/editorlib.php');
 require_once(__DIR__ . '/lib.php');
 
 use local_supportdesk\local\access;
+use local_supportdesk\local\ticket_editor;
 
 \local_supportdesk\local\visitor_access::require_user(new moodle_url('/local/supportdesk/view.php', ['id' => required_param('id', PARAM_INT)]));
 global $USER, $DB, $PAGE, $OUTPUT, $CFG;
@@ -100,7 +101,7 @@ if (!$canview) {
 
 $isowner = $ticketrecord->userid == $USER->id;
 $showadminpanel = access::can_manage_ticket($ticketrecord);
-$canmoveticket = $showadminpanel && (!access::team_visibility_enabled() || access::can_manage_all());
+$canmoveticket = $showadminpanel && ticket_editor::can_move();
 $canreply = $showadminpanel || $isowner;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -172,49 +173,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         redirect($PAGE->url);
     }
-    if ($action === 'update_status' && $showadminpanel) {
-        $status = required_param('status', PARAM_TEXT);
-        \local_supportdesk\local\access::validate_status($status);
-        $oldstatus = $ticketrecord->status;
-        $DB->set_field('local_supportdesk_tickets', 'status', $status, ['id' => $id]);
-        $a = new stdClass();
-        $a->user = fullname($USER);
-        $a->old = local_supportdesk_get_status_str($oldstatus);
-        $a->new = local_supportdesk_get_status_str($status);
-        $logmessage = get_string('log_status_changed_from_to', 'local_supportdesk', $a);
-        local_supportdesk_log_action($id, $USER->id, $logmessage, $oldstatus, $status);
-        redirect($PAGE->url);
-    }
-    if ($action === 'assign_user' && $showadminpanel) {
-        $assignedtoparam = required_param('assigned_to', PARAM_INT);
-        $assignees = access::ticket_assignees($ticketrecord);
-        if ($assignedtoparam < 0 || ($assignedtoparam > 0 && !isset($assignees[$assignedtoparam]))) {
-            throw new \moodle_exception('invalidassignee', 'local_supportdesk');
-        }
-        if ($assignedtoparam > 0) {
-            $assigneduserrec = $DB->get_record('user', ['id' => $assignedtoparam]);
-            $logmessage = get_string('log_assigned', 'local_supportdesk', fullname($assigneduserrec));
-        } else {
-            $unassignedstr = get_string('unassigned', 'local_supportdesk');
-            $logmessage = get_string('log_assigned', 'local_supportdesk', $unassignedstr);
-        }
-        $conditions = ['id' => $id];
-        if (!$canmoveticket) {
-            // Do not grant access based on the old department if the ticket was just moved.
-            $conditions['category_id'] = $ticketrecord->category_id;
-        }
-        $DB->set_field('local_supportdesk_tickets', 'assigned_to', $assignedtoparam, $conditions);
-        local_supportdesk_log_action($id, $USER->id, $logmessage, '', $assignedtoparam);
-        redirect($PAGE->url);
-    }
-    if ($action === 'update_category' && $canmoveticket) {
-        $catid = required_param('categoryid', PARAM_INT);
-        $category = $DB->get_record('local_supportdesk_categories', ['id' => $catid], 'id, title', MUST_EXIST);
-        $DB->set_field('local_supportdesk_tickets', 'category_id', $catid, ['id' => $id]);
-        $logmessage = get_string('log_category_changed', 'local_supportdesk', $category->title);
-        local_supportdesk_log_action($id, $USER->id, $logmessage, $ticketrecord->category_id, $catid);
-        $ticketrecord->category_id = $catid;
-        \local_supportdesk\local\notifications::send($ticketrecord, (int)$USER->id, 'moved');
+    $edits = [
+        'update_status' => ['status', 'status'],
+        'update_priority' => ['priority', 'priority'],
+        'assign_user' => ['assigned_to', 'assigned_to'],
+        'update_category' => ['category_id', 'categoryid'],
+    ];
+    if (isset($edits[$action])) {
+        [$field, $param] = $edits[$action];
+        ticket_editor::change($id, $field, required_param($param, PARAM_RAW), required_param('revision', PARAM_ALPHANUM));
         redirect($PAGE->url);
     }
     if ($action === 'add_internal_comment' && $showadminpanel) {
@@ -490,7 +457,6 @@ $templatedata = [
         'created_at' => \local_supportdesk\local\presentation::date($ticketrecord->created_at),
         'status_badge' => \local_supportdesk\local\badges::status($ticketrecord->status),
         'priority_badge' => \local_supportdesk\local\badges::priority($priority),
-        'category_badge' => \local_supportdesk\local\badges::department($ticketrecord->category_name ?: get_string('general', 'local_supportdesk'), $ticketrecord->category_color ?? '#64748b'),
         'status_closed' => ($isticketclosed || !$canreply),
         'has_attachments' => !empty($ticketattachments),
         'attachments' => $ticketattachments,
@@ -521,13 +487,16 @@ $templatedata = [
     'home_url' => $homeurl,
 ];
 
+$templatedata['revision'] = ticket_editor::revision($ticketrecord);
+$templatedata['priorities'] = \local_supportdesk\local\presentation::priority_choices($ticketrecord->priority);
 $templatedata['statuses'] = [];
-foreach (['open', 'in progress', 'admin reply', 'student reply', 'closed'] as $statusvalue) {
+foreach (access::STATUSES as $statusvalue) {
     $templatedata['statuses'][] = ['value' => $statusvalue, 'label' => local_supportdesk_get_status_str($statusvalue), 'selected' => $statusvalue === $ticketrecord->status];
 }
 $templatedata += ['voice_field' => 'reply_voice', 'file_field' => 'reply_files[]', 'file_id' => 'reply_file_input'];
 $sidebars = ['ticket_information' => 'ticket_information'];
 if ($showadminpanel) {
+    $templatedata['priorityhelp'] = $OUTPUT->help_icon('changepriority', 'local_supportdesk');
     $sidebars += ['management' => 'ticket_management', 'notes' => 'internal_notes_heading', 'related' => 'recent_tickets_heading'];
     if ($ticketlog) { $sidebars['history'] = 'ticket_log'; }
 }

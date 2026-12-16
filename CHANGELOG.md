@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 (2026121603) - 2026-12-16
+
+- Edit status, priority, department and assignment in the ticket list. Change priority in the ticket management panel too.
+- Keep open tickets and archived conversations in separate views. Reopen a closed ticket to return it to the active list.
+- Search across pages and filter by status, priority, department and assignment. Select a count in the statistics to open the matching tickets.
+- Show the ticket number separately from the subject. Enter #123 to find an exact ticket number.
+- Show the creation date directly below the subject to keep rows compact.
+
 ## 1.20.0 (2026121400) - 2026-12-14
 
 - Show when each ticket was created and when it last received a reply or changed status.

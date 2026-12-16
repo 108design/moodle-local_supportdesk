@@ -46,6 +46,14 @@ if ($hassiteconfig) {
         1
     ));
 
+    $settings->add(new admin_setting_configselect(
+        'local_supportdesk/defaultview',
+        get_string('defaultview', 'local_supportdesk'),
+        get_string('defaultview_desc', 'local_supportdesk') . \local_supportdesk\local\admin_help::icon('search'),
+        'active',
+        \local_supportdesk\local\ticket_search::views()
+    ));
+
     $settings->add(new admin_setting_configcheckbox(
         'local_supportdesk/teamvisibility',
         get_string('teamvisibility', 'local_supportdesk'),

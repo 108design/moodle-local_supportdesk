@@ -66,7 +66,7 @@ Click a preview to open the full-size screenshot.
 - Support areas with configurable teams and coloured badges.
 - File attachments, pasted screenshots and optional audio recording.
 - Email and Moodle notifications for requesters and support staff.
-- Ticket statistics and filters for finding requests that need attention.
+- Search across pages and open a filtered ticket list from any statistic.
 - An interface that follows the installed Moodle theme.
 
 Support Desk supports Moodle 4.5 to 5.3.
@@ -100,6 +100,22 @@ grant microphone permission. Review the recording before submitting it.
 
 Users can view and reply to their own tickets. Support staff can manage tickets
 across support areas. The same access rules apply to ticket and reply attachments.
+
+## Finding tickets
+
+**Active** shows all tickets that still need attention. Closing a ticket moves it
+to **Archive** with its conversation and attachments. Reopening it brings it back
+to **Active**. Choose **All** to search both views. Administrators can change the
+**Default ticket view** in the Support Desk settings.
+
+Search checks the subject, issue, replies and ticket ID across every page of the
+selected view. Enter `#123` to find ticket 123 or use **Search in** to choose a
+single field. Internal notes are excluded. Searching for “high” finds that text.
+To list high-priority tickets, choose **High** under **Priority**.
+
+Combine filters to narrow the results. Select × to remove a single filter.
+Support staff can select any count in the statistics to see the tickets it
+includes. This clears the previous search.
 
 ## Sign-in through Magic Link
 

@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Contextual settings help, following the standalone Frontpage panel contract. */
 final class admin_help {
-    private const TOPICS = ['overview', 'delivery', 'tickets', 'handling', 'departments', 'publictickets', 'departmentcontent', 'departmentmail', 'replymail'];
+    private const TOPICS = ['overview', 'delivery', 'search', 'tickets', 'handling', 'departments', 'publictickets', 'departmentcontent', 'departmentmail', 'replymail'];
 
     /** Set by the authorised conversation before the page header is rendered. */
     private static bool $replymail = false;
@@ -42,7 +42,7 @@ final class admin_help {
             return;
         }
         if (admin_branding::page_capability() !== null) {
-            self::$topics = ['overview', 'delivery'];
+            self::$topics = ['overview', 'delivery', 'search'];
         } else if ($PAGE->url->get_path() === (new \moodle_url('/local/supportdesk/public.php'))->get_path()
                 && public_intake::enabled() && (!isloggedin() || isguestuser())) {
             self::$topics = ['publictickets'];
@@ -57,6 +57,9 @@ final class admin_help {
                 return;
             }
             self::$topics = ['tickets'];
+            if (basename($PAGE->url->get_path()) === 'index.php') {
+                self::$topics[] = 'search';
+            }
             if (self::$replymail) {
                 self::$topics[] = 'replymail';
             }
@@ -157,6 +160,9 @@ final class admin_help {
                 ? \html_writer::tag('p', get_string('activityexplanation', 'local_supportdesk')) : '';
             $label = get_string('adminhelp_' . $topic, 'local_supportdesk');
             $options .= \html_writer::tag('option', $label, ['value' => $topic]);
+            if ($topic === 'handling') {
+                $activity .= \html_writer::tag('p', get_string('quickedithelp', 'local_supportdesk'));
+            }
             $articles .= \html_writer::tag('article', \html_writer::tag('h3', $label, ['class' => 'h5', 'tabindex' => '-1'])
                 . get_string('adminhelp_' . $topic . '_article', 'local_supportdesk') . $activity, [
                     'data-supportdesk-help-article' => $topic, 'hidden' => 'hidden',

@@ -77,11 +77,20 @@ class presentation {
         return get_string('requesternotice_' . $status, 'local_supportdesk');
     }
 
-    /** Number before a correctly inflected, translated count label. */
-    public static function statistics(array $counts): array {
+    /** Each statistic links to exactly the tickets it counts, independent of any previous query. */
+    public static function statistics(array $counts, ?int $department = null): array {
         $rows = [];
+        $views = ['total' => 'all', 'open' => 'active', 'closed' => 'archive'];
         foreach ($counts as $kind => $count) {
-            $rows[] = ['count' => (int)$count, 'label' => get_string('stats_' . $kind . ((int)$count === 1 ? '_one' : '_many'), 'local_supportdesk')];
+            $params = ['view' => $views[$kind]];
+            if ($department !== null) {
+                $params['department'] = 'd' . $department;
+            }
+            $rows[] = [
+                'count' => (int)$count,
+                'url' => (new \moodle_url('/local/supportdesk/index.php', $params))->out(false),
+                'label' => get_string('stats_' . $kind . ((int)$count === 1 ? '_one' : '_many'), 'local_supportdesk'),
+            ];
         }
         return $rows;
     }

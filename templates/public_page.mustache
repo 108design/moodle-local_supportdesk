@@ -22,7 +22,8 @@ File documentation for templates/public_page.mustache.
 }}
 <div class="supportdesk ats-container supportdesk-public-panel">
 {{#submitted}}
-<h1 class="h3">{{#str}}public_received, local_supportdesk{{/str}} #{{ticketid}}</h1>
+<h1 class="h3 mb-1">{{#str}}public_received, local_supportdesk{{/str}}</h1>
+<p class="text-muted">{{#str}}ticketreference, local_supportdesk, {{ticketid}}{{/str}}</p>
 {{#department_confirmation}}<div class="supportdesk-department-confirmation mb-4">{{{department_confirmation}}}</div>{{/department_confirmation}}
 <p>{{#str}}public_receipt_help, local_supportdesk{{/str}}</p>
 <a class="btn btn-primary" href="{{claim_url}}">{{#str}}public_continue, local_supportdesk{{/str}}</a>

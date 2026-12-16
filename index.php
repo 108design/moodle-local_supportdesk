@@ -23,6 +23,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_supportdesk\local\access;
+use local_supportdesk\local\ticket_editor;
+use local_supportdesk\local\presentation;
+use local_supportdesk\local\ticket_search;
+use local_supportdesk\output\search_bar;
+
 require_once('../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 defined('MOODLE_INTERNAL') || die();
@@ -30,38 +36,35 @@ global $DB, $USER, $PAGE, $OUTPUT;
 \local_supportdesk\local\visitor_access::require_user(new moodle_url('/local/supportdesk/index.php'));
 $context = context_system::instance();
 $PAGE->set_context($context);
-$url = new moodle_url('/local/supportdesk/index.php');
-$PAGE->set_url($url);
+$outcome = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['quickedit'])) {
+    require_sesskey();
+    try {
+        ticket_editor::change(required_param('quickedit', PARAM_INT), required_param('editfield', PARAM_ALPHANUMEXT),
+            required_param('editvalue', PARAM_RAW), required_param('revision', PARAM_ALPHANUM));
+        $outcome = 'saved';
+    } catch (\moodle_exception $e) {
+        if ($e->errorcode !== 'editconflict') {
+            throw $e;
+        }
+        $outcome = 'conflict';
+    }
+}
+$view = ticket_search::view(optional_param('view', '', PARAM_ALPHA));
+$base = new moodle_url('/local/supportdesk/index.php', ['view' => $view]);
+$canmanage = access::can_manage();
+$teamview = $canmanage && !access::can_manage_all();
+$categories = ticket_search::departments();
+$fields = ticket_search::fields($view, $categories);
+$filters = array_filter(array_map(static fn(array $field) => $field['value'], $fields), 'strlen');
+[$tickets, $totalcount, $page] = ticket_search::results($view, $filters, optional_param('page', 0, PARAM_INT));
+$url = new moodle_url($base, $filters);
+$PAGE->set_url($url, ['page' => $page]);
 $PAGE->set_title(get_string('pluginname', 'local_supportdesk'));
 $PAGE->set_heading(get_string('pluginname', 'local_supportdesk'));
-\local_supportdesk\local\presentation::setup();
-$customcss = \local_supportdesk\local\presentation::colours();
-$page = max(0, optional_param('page', 0, PARAM_INT));
-$perpage = 20;
-$offset = $page * $perpage;
-$canmanage = \local_supportdesk\local\access::can_manage();
-$teamview = $canmanage && !\local_supportdesk\local\access::can_manage_all();
-$canaddticket = has_capability('local/supportdesk:addticket', $context);
-$canaddcategory = \local_supportdesk\local\access::can_manage_departments();
-$userselects1 = "u.firstname, u.lastname, u.firstnamephonetic";
-$userselects2 = "u.lastnamephonetic, u.middlename, u.alternatename";
-
-[$visibilitysql, $visibilityparams] = \local_supportdesk\local\access::visibility_sql('t');
-$counts = $DB->get_record_sql("SELECT COUNT(*) AS total,
-                                     COUNT(CASE WHEN t.status = 'closed' THEN 1 END) AS closed,
-                                     COUNT(CASE WHEN t.status <> 'closed' THEN 1 END) AS opened
-                                FROM {local_supportdesk_tickets} t
-                               WHERE $visibilitysql", $visibilityparams);
-$totalcount = (int)$counts->total;
-$totalclosedglobal = (int)$counts->closed;
-$totalopenglobal = (int)$counts->opened;
-$sql = "SELECT t.*, c.title AS category_title, c.color AS category_color, $userselects1, $userselects2
-          FROM {local_supportdesk_tickets} t
-     LEFT JOIN {local_supportdesk_categories} c ON t.category_id = c.id
-     LEFT JOIN {user} u ON t.userid = u.id
-         WHERE $visibilitysql
-      ORDER BY t.created_at DESC, t.id DESC";
-$tickets = $DB->get_records_sql($sql, $visibilityparams, $offset, $perpage);
+presentation::setup();
+$PAGE->requires->css(new moodle_url('/local/supportdesk/styles/search_bar.css',
+    ['v' => (int)get_config('local_supportdesk', 'version')]));
 
 $hasmyassignment = false;
 $assignedusersids = [];
@@ -85,9 +88,9 @@ $ticketsdata = [];
 $lastactivity = \local_supportdesk\local\ticket_activity::latest($tickets);
 
 foreach ($tickets as $ticket) {
-    $isactionneeded = $ticket->status === 'student reply' && \local_supportdesk\local\access::can_manage_ticket($ticket);
+    $editable = access::can_manage_ticket($ticket);
+    $isactionneeded = $ticket->status === 'student reply' && $editable;
 
-    $creatorname = fullname($ticket);
     $assignedname = '-';
     if (!empty($ticket->assigned_to) && isset($assignedusers[$ticket->assigned_to])) {
         $assignedname = fullname($assignedusers[$ticket->assigned_to]);
@@ -99,6 +102,13 @@ foreach ($tickets as $ticket) {
 
     $ticketsdata[] = [
         'id'               => $ticket->id,
+        'editable'         => $editable,
+        'revision'         => $editable ? ticket_editor::revision($ticket) : '',
+        'rawstatus'        => $ticket->status,
+        'rawpriority'      => $ticket->priority,
+        'departmentid'     => $ticket->category_id,
+        'assigneeid'       => (int)$ticket->assigned_to,
+        'assignmentkey'    => 'people' . (ticket_editor::can_move() ? 0 : $ticket->category_id),
         'title'            => $ticket->title,
         'priority'         => get_string('priority_' . $ticket->priority, 'local_supportdesk'),
         'status'           => $statustranslated,
@@ -108,7 +118,6 @@ foreach ($tickets as $ticket) {
         'status_badge'     => \local_supportdesk\local\badges::status($ticket->status),
         'priority_badge'   => \local_supportdesk\local\badges::priority($ticket->priority),
         'category_badge'   => \local_supportdesk\local\badges::department($ticket->category_title ?: get_string('general', 'local_supportdesk'), $ticket->category_color ?? '#64748b'),
-        'created_by'       => $creatorname,
         'assigned_to'      => $assignedname,
         'view_url'         => $viewurl->out(false),
         'is_action_needed' => $isactionneeded,
@@ -117,83 +126,50 @@ foreach ($tickets as $ticket) {
 }
 
 $categoriesdata = [];
+$sidebars = [];
+$statistics = [];
 if ($canmanage) {
-    $categories = $DB->get_records('local_supportdesk_categories');
-    $catstats = [];
-    if (!empty($categories)) {
-        $sqlstats = "SELECT t.category_id,
-                            SUM(CASE WHEN t.status = 'closed' THEN 1 ELSE 0 END) AS closed_count,
-                            SUM(CASE WHEN t.status <> 'closed' THEN 1 ELSE 0 END) AS open_count
-                       FROM {local_supportdesk_tickets} t
-                      WHERE $visibilitysql AND t.category_id IS NOT NULL
-                   GROUP BY t.category_id";
-        $statsrecords = $DB->get_records_sql($sqlstats, $visibilityparams);
-        foreach ($statsrecords as $stat) {
-            $catstats[$stat->category_id] = $stat;
-        }
-    }
-    $mydepartments = $teamview ? \local_supportdesk\local\department_team::category_ids((int)$USER->id) : [];
+    $active = array_sum(array_column($categories, 'active'));
+    $closed = array_sum(array_column($categories, 'closed'));
+    $statistics = presentation::statistics(['total' => $active + $closed, 'open' => $active, 'closed' => $closed]);
     foreach ($categories as $cat) {
-        if ($teamview && !isset($catstats[$cat->id]) && !in_array((int)$cat->id, $mydepartments, true)) {
-            continue;
-        }
-        $catopen = isset($catstats[$cat->id]) ? $catstats[$cat->id]->open_count : 0;
-        $catclosed = isset($catstats[$cat->id]) ? $catstats[$cat->id]->closed_count : 0;
         $categoriesdata[] = [
-            'title'          => $cat->title,
-            'badge'          => \local_supportdesk\local\badges::department($cat->title, $cat->color),
-            'statistics' => \local_supportdesk\local\presentation::statistics(['open' => $catopen, 'closed' => $catclosed]),
-            'open_tickets'   => $catopen,
-            'closed_tickets' => $catclosed,
+            'badge' => \local_supportdesk\local\badges::department($cat->title, $cat->color ?? '#64748b'),
+            'statistics' => presentation::statistics(['open' => $cat->active, 'closed' => $cat->closed], (int)$cat->id),
         ];
     }
+    $sidebars = ['statistics' => 'all_tickets_stats', 'department_statistics' => 'support_departments'];
 }
 
-$paginationdata = [];
-$totalpages = ceil($totalcount / $perpage);
-if ($totalpages > 1) {
-    for ($i = 0; $i < $totalpages; $i++) {
-        $pagurl = new moodle_url($PAGE->url, ['page' => $i]);
-        $paginationdata[] = [
-            'pagnumber' => $i + 1,
-            'pagurl'    => $pagurl->out(false),
-            'active'    => ($i == $page),
-        ];
+$views = [];
+foreach (ticket_search::views() as $key => $label) {
+    $criteria = $filters;
+    if ($key === 'archive' || ($key === 'active' && ($criteria['status'] ?? '') === 'closed')) {
+        unset($criteria['status']);
     }
+    $views[] = [
+        'label' => $label,
+        'selected' => $key === $view,
+        'url' => (new moodle_url($base, ['view' => $key] + $criteria))->out(false),
+    ];
 }
 
-$prevurl = false;
-if ($page > 0) {
-    $prevurl = (new moodle_url($PAGE->url, ['page' => $page - 1]))->out(false);
-}
-
-$nexturl = false;
-if ($page < $totalpages - 1) {
-    $nexturl = (new moodle_url($PAGE->url, ['page' => $page + 1]))->out(false);
-}
-
+$menus = ticket_editor::menus($ticketsdata);
 $templatedata = [
+    'editmenus' => $menus,
+    'editoutcome' => $outcome,
     'department_confirmation' => \local_supportdesk\local\department_content::take_confirmation(),
-    'user_name'             => fullname($USER),
-    'currentyear'           => date('Y'),
-    'ticket_list_heading'   => get_string($teamview ? 'team_tickets' : ($canmanage ? 'all_tickets' : 'my_tickets'), 'local_supportdesk'),
-    'has_addtick_capability' => $canaddticket,
-    'has_addCat_capability' => $canaddcategory,
-    'total_tickets'         => $totalcount,
-    'statistics' => \local_supportdesk\local\presentation::statistics(['total' => $totalcount, 'open' => $totalopenglobal, 'closed' => $totalclosedglobal]),
-    'total_closed_tickets'  => $totalclosedglobal,
-    'total_open_tickets'    => $totalopenglobal,
-    'categories'            => $categoriesdata,
-    'tickets'               => $ticketsdata,
-    'has_pagination'        => ($totalpages > 1),
-    'pagination'            => $paginationdata,
-    'prev_url'              => $prevurl,
-    'next_url'              => $nexturl,
-    'showing_from'          => $totalcount > 0 ? $offset + 1 : 0,
-    'showing_to'            => min($offset + $perpage, $totalcount),
-    'total_records'         => $totalcount,
+    'ticket_list_heading' => get_string($teamview ? 'team_tickets' : ($canmanage ? 'all_tickets' : 'my_tickets'),
+        'local_supportdesk'),
+    'searchbar' => search_bar::controls($base, $fields, 'supportdesk'),
+    'searchhelp' => \local_supportdesk\local\admin_help::icon('search'),
+    'views' => $views,
+    'resultcount' => get_string($totalcount === 1 ? 'resultone' : 'resultmany', 'local_supportdesk', $totalcount),
+    'filtered' => (bool)$filters,
+    'statistics' => $statistics,
+    'categories' => $categoriesdata,
+    'tickets' => $ticketsdata,
+    'paging' => $OUTPUT->paging_bar($totalcount, $page, ticket_search::PAGE_SIZE, $url),
     'show_assignment_column' => ($canmanage || $hasmyassignment),
 ];
-
-$sidebars = $canmanage ? ['statistics' => 'all_tickets_stats', 'department_statistics' => 'support_departments'] : [];
-\local_supportdesk\local\presentation::page('index', $templatedata, $sidebars);
+presentation::page('index', $templatedata, $sidebars);

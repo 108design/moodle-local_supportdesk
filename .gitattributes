@@ -178,3 +178,11 @@
 "/view.php" -export-ignore -export-subst
 "/classes/local/ticket_activity.php" -export-ignore -export-subst
 "/tests/ticket_activity_test.php" -export-ignore -export-subst
+"/amd/build/search_bar.min.js" -export-ignore -export-subst
+"/amd/build/search_bar.min.js.map" -export-ignore -export-subst
+"/amd/src/search_bar.js" -export-ignore -export-subst
+"/classes/local/ticket_editor.php" -export-ignore -export-subst
+"/classes/local/ticket_search.php" -export-ignore -export-subst
+"/classes/output/search_bar.php" -export-ignore -export-subst
+"/styles/search_bar.css" -export-ignore -export-subst
+"/tests/ticket_search_test.php" -export-ignore -export-subst

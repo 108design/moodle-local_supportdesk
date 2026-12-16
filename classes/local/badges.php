@@ -34,7 +34,8 @@ class badges {
         }
         return strtolower($color);
     }
-    public static function department(string $label, string $color = '#64748b'): array {
+    /** Shared, contrast-checked colour pair for badges and active search criteria. */
+    public static function department_colours(string $color): array {
         $color = self::validate_color($color);
         $luminance = 0;
         foreach ([0.2126, 0.7152, 0.0722] as $i => $weight) {
@@ -42,6 +43,11 @@ class badges {
             $luminance += $weight * ($channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4);
         }
         $text = $luminance > 0.179 ? '#000000' : '#ffffff';
+        return ['background' => $color, 'foreground' => $text];
+    }
+
+    public static function department(string $label, string $color = '#64748b'): array {
+        ['background' => $color, 'foreground' => $text] = self::department_colours($color);
         return ['label' => $label, 'class' => 'supportdesk-badge-department',
             'style' => 'background-color:' . $color . ';color:' . $text . ';border-color:' . $color];
     }

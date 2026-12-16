@@ -40,7 +40,8 @@
 .supportdesk .supportdesk-badge-purple { color: #5b21b6; background: #ede9fe; border-color: #d2c9f3; }
 .supportdesk .supportdesk-badge-orange { color: #9a3412; background: #ffedd5; border-color: #eccaa2; }
 .supportdesk #ticketsTable [data-ticket-row] > td:not(.supportdesk-actions):not([data-no-row-link]) { cursor: pointer; }
-.supportdesk-stats li { display: flex; align-items: baseline; gap: .5rem; font-size: .875rem; margin: .35rem 0; }
+.supportdesk-stats li > a { display: inline-flex; align-items: baseline; gap: .5rem; }
+.supportdesk-stats li { font-size: .875rem; margin: .35rem 0; }
 .supportdesk-count-pill { display: inline-block; flex: none; min-width: 1.8em; padding: .08em .45em; border-radius: 999px; text-align: center; background: var(--bs-secondary-bg, #f0f1f3); color: inherit; font-size: inherit; font-weight: 500; }
 
 .supportdesk .supportdesk-record-button { color: inherit; border-color: var(--bs-border-color, #adb5bd); background: transparent; }
@@ -91,3 +92,74 @@
 @media (max-width: 575.98px) {
     .supportdesk-form-fields { grid-template-columns: 1fr; }
 }
+
+/* Keep the original badges and the table's line height. The popup sits outside the scrolling table. */
+.supportdesk .supportdesk-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    border-radius: .4rem;
+}
+.supportdesk-edit .supportdesk-badge::after,
+.supportdesk-edit[data-edit-field="assigned_to"]::after {
+    content: "";
+    width: .48em;
+    height: .48em;
+    border-right: .115em solid;
+    border-bottom: .115em solid;
+    margin: 0 .14em .22em .16em;
+    transform: rotate(45deg);
+    flex: none;
+}
+.supportdesk-edit[aria-expanded="true"] .supportdesk-badge::after,
+.supportdesk-edit[aria-expanded="true"][data-edit-field="assigned_to"]::after {
+    transform: translateY(.22em) rotate(225deg);
+}
+.supportdesk .supportdesk-edit:hover .supportdesk-badge,
+.supportdesk .supportdesk-edit[aria-expanded="true"] .supportdesk-badge {
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+.supportdesk .supportdesk-edit[data-edit-field="assigned_to"]:hover { text-decoration: underline; }
+.supportdesk .supportdesk-edit:focus-visible,
+.supportdesk-popup .dropdown-item:focus-visible {
+    outline: 2px solid var(--bs-primary, #2859a8);
+    outline-offset: 2px;
+}
+.supportdesk.supportdesk-popup {
+    position: fixed;
+    z-index: 1050;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, #212529);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: .375rem;
+    margin: 0;
+    width: max-content;
+    min-width: min(13rem, calc(100vw - 1rem));
+    max-width: min(25rem, calc(100vw - 1rem));
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .13);
+}
+.supportdesk-popup .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 2.5rem;
+    padding: .35rem .55rem;
+    border-radius: .3rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+.supportdesk-popup .dropdown-item .supportdesk-badge { white-space: normal; text-align: start; }
+.supportdesk-popup .dropdown-item:not([aria-pressed="true"]) > .fa-check { visibility: hidden; }
+.supportdesk-popup .dropdown-item > .fa-check { flex: none; }

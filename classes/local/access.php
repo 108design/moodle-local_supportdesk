@@ -33,6 +33,9 @@ class access {
     /** @var string[] Canonical values stored in tickets and status change logs. */
     public const STATUSES = ['open', 'in progress', 'admin reply', 'student reply', 'closed'];
 
+    /** @var string[] Supported priorities for validation and ticket filters. */
+    public const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
+
     public static function require_enabled(): void {
         if (get_config('local_supportdesk', 'enabled') === '0') {
             throw new \moodle_exception('disabled', 'local_supportdesk');
@@ -176,7 +179,7 @@ class access {
     }
 
     public static function validate_priority(string $priority): void {
-        if (!in_array($priority, ['low', 'medium', 'high', 'urgent'], true)) {
+        if (!in_array($priority, self::PRIORITIES, true)) {
             throw new \moodle_exception('invalidpriority', 'local_supportdesk');
         }
     }

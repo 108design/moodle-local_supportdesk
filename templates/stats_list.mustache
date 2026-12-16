@@ -21,4 +21,4 @@ File documentation for templates/stats_list.mustache.
 @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 }}
 {{! GPL-3.0-or-later; Copyright 2026 108design. }}
-<ul class="list-unstyled supportdesk-stats mb-0">{{#statistics}}<li><span class="supportdesk-count-pill">{{count}}</span><span>{{label}}</span></li>{{/statistics}}</ul>
+<ul class="list-unstyled supportdesk-stats mb-0">{{#statistics}}<li><a href="{{url}}"><span class="supportdesk-count-pill">{{count}}</span><span>{{label}}</span></a></li>{{/statistics}}</ul>

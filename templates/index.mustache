@@ -26,46 +26,76 @@ File documentation for templates/index.mustache.
 {{#department_confirmation}}<div class="supportdesk-department-confirmation mb-4">{{{department_confirmation}}}</div>{{/department_confirmation}}
     <div class="supportdesk-toolbar mb-3">
         <h2 class="h4 mb-0">{{ticket_list_heading}} {{{contexthelp}}}</h2>
-        <div><label class="sr-only visually-hidden" for="ticketSearch">{{#str}}search_placeholder, local_supportdesk{{/str}}</label><input type="search" id="ticketSearch" class="form-control" placeholder="{{#str}}search_placeholder, local_supportdesk{{/str}}"></div>
     </div>
-    <p class="small text-muted">{{#str}}search_page_hint, local_supportdesk{{/str}}</p>
-    <div class="table-responsive">
-        <table class="table table-striped table-hover" id="ticketsTable">
-            <caption class="sr-only visually-hidden">{{ticket_list_heading}}</caption>
-            <thead><tr>
-                <th scope="col">{{#str}}id, local_supportdesk{{/str}}</th><th scope="col">{{#str}}title, local_supportdesk{{/str}}</th>
-                <th scope="col">{{#str}}status, local_supportdesk{{/str}}</th><th scope="col">{{#str}}department_column, local_supportdesk{{/str}}</th><th scope="col">{{#str}}priority, local_supportdesk{{/str}}</th>
-                {{#show_assignment_column}}<th scope="col">{{#str}}assignee_column, local_supportdesk{{/str}}</th>{{/show_assignment_column}}
-                <th scope="col" class="supportdesk-actions">{{#str}}actions, local_supportdesk{{/str}}</th>
-            </tr></thead><tbody>
-            {{#tickets}}<tr data-ticket-row>
-                <td class="text-nowrap">#{{id}}</td>
-                <td>
-                    <a href="{{view_url}}" data-ticket-link>{{title}}</a>
-                    <div class="small text-muted">
-                        {{#str}}ticketcreated, local_supportdesk{{/str}}<span class="d-none d-md-inline"> · </span>
-                        <span class="d-block d-md-inline">{{created_at}}</span>
+    <div data-search-bar-scope="supportdesk">
+        {{{searchbar}}}
+        <div data-edit-notice role="status" tabindex="-1"></div>
+        <div data-search-bar-results data-edit-outcome="{{editoutcome}}" data-saved="{{#str}}editsaved, local_supportdesk{{/str}}"
+            data-conflict="{{#str}}editconflict, local_supportdesk{{/str}}" data-failed="{{#str}}editfailed, local_supportdesk{{/str}}"
+            data-unassigned="{{#str}}unassigned, local_supportdesk{{/str}}" data-confirm="{{#str}}confirmmove, local_supportdesk{{/str}}">
+            {{#editmenus}}
+                <template data-edit-options="{{key}}">
+                    {{#search}}<input type="search" class="form-control mb-2" placeholder="{{#str}}searchpeople, local_supportdesk{{/str}}"
+                        aria-label="{{#str}}searchpeople, local_supportdesk{{/str}}">{{/search}}
+                    <div class="supportdesk-choices">
+                        {{#options}}
+                            <button type="button" class="dropdown-item" value="{{value}}"{{#shortcut}} data-shortcut{{/shortcut}}>
+                                {{#badge}}{{> local_supportdesk/badge}}{{/badge}}{{label}}
+                                <i class="fa fa-check" aria-hidden="true"></i>
+                            </button>
+                        {{/options}}
                     </div>
-                    <div class="small text-muted d-md-none mt-1">
-                        {{#str}}lastactivity, local_supportdesk{{/str}}
-                        <span class="d-block">{{lastactivity}}</span>
-                    </div>
-                </td>
-                <td>{{#status_badge}}{{> local_supportdesk/badge}}{{/status_badge}}
-                    <div class="small text-muted d-none d-md-block">{{#str}}lastactivity, local_supportdesk{{/str}} · {{lastactivity}}</div>
-                    {{#is_action_needed}}<div class="small">{{#str}}action_needed_hint, local_supportdesk{{/str}}</div>{{/is_action_needed}}</td>
-                <td>{{#category_badge}}{{> local_supportdesk/badge}}{{/category_badge}}</td><td>{{#priority_badge}}{{> local_supportdesk/badge}}{{/priority_badge}}</td>{{#show_assignment_column}}<td>{{assigned_to}}</td>{{/show_assignment_column}}
-                <td class="supportdesk-actions" data-no-row-link><a href="{{view_url}}" class="supportdesk-action-link" title="{{#str}}view_ticket, local_supportdesk{{/str}}" aria-label="{{#str}}view_ticket, local_supportdesk{{/str}} #{{id}}"><i class="fa fa-sign-in" aria-hidden="true"></i></a></td>
-            </tr>{{/tickets}}
-            {{^tickets}}<tr><td colspan="{{#show_assignment_column}}7{{/show_assignment_column}}{{^show_assignment_column}}6{{/show_assignment_column}}">{{#str}}no_tickets, local_supportdesk{{/str}}</td></tr>{{/tickets}}
-            </tbody>
-        </table>
+                    {{#search}}<div class="small p-2" hidden data-empty>{{#str}}no_search_results, local_supportdesk{{/str}}</div>{{/search}}
+                </template>
+            {{/editmenus}}
+            <div class="supportdesk-toolbar justify-content-start mb-3">
+                <nav aria-label="{{#str}}ticketviews, local_supportdesk{{/str}}">
+                    <ul class="nav nav-pills">
+                        {{#views}}<li class="nav-item">
+                            <a class="nav-link{{#selected}} active{{/selected}}" href="{{url}}" data-ticket-view
+                                {{#selected}}aria-current="page"{{/selected}}>{{label}}</a>
+                        </li>{{/views}}
+                    </ul>
+                </nav>
+                <div><span class="small" role="status">{{resultcount}}</span> {{{searchhelp}}}</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover" id="ticketsTable">
+                    <caption class="sr-only visually-hidden">{{ticket_list_heading}}</caption>
+                    <thead><tr>
+                        <th scope="col">{{#str}}ticketnumbercolumn, local_supportdesk{{/str}}</th><th scope="col">{{#str}}title, local_supportdesk{{/str}}</th>
+                        <th scope="col">{{#str}}status, local_supportdesk{{/str}}</th><th scope="col">{{#str}}department_column, local_supportdesk{{/str}}</th><th scope="col">{{#str}}priority, local_supportdesk{{/str}}</th>
+                        {{#show_assignment_column}}<th scope="col">{{#str}}assignee_column, local_supportdesk{{/str}}</th>{{/show_assignment_column}}
+                        <th scope="col" class="supportdesk-actions">{{#str}}actions, local_supportdesk{{/str}}</th>
+                    </tr></thead><tbody>
+                    {{#tickets}}<tr data-ticket-row{{#editable}} data-edit-id="{{id}}" data-revision="{{revision}}"
+                        data-reference="{{#str}}ticketreference, local_supportdesk, {{id}}{{/str}}"{{/editable}}>
+                        <td class="text-nowrap">{{id}}</td>
+                        <td>
+                            <a href="{{view_url}}" data-ticket-link aria-label="{{title}} · {{#str}}ticketreference, local_supportdesk, {{id}}{{/str}}">{{title}}</a>
+                            <div class="small text-muted">
+                                {{#str}}ticketcreated, local_supportdesk{{/str}}<span class="d-none d-md-inline"> · </span>
+                                <span class="d-block d-md-inline">{{created_at}}</span>
+                            </div>
+                            <div class="small text-muted d-md-none mt-1">
+                                {{#str}}lastactivity, local_supportdesk{{/str}}
+                                <span class="d-block">{{lastactivity}}</span>
+                            </div>
+                        </td>
+                        <td><span{{#editable}} data-edit-field="status" data-menu="status" data-current="{{rawstatus}}"{{/editable}}>{{#status_badge}}{{> local_supportdesk/badge}}{{/status_badge}}</span>
+                            <div class="small text-muted d-none d-md-block">{{#str}}lastactivity, local_supportdesk{{/str}} · {{lastactivity}}</div>
+                            {{#is_action_needed}}<div class="small">{{#str}}action_needed_hint, local_supportdesk{{/str}}</div>{{/is_action_needed}}</td>
+                        <td><span{{#editable}} data-edit-field="category_id" data-menu="category_id" data-current="{{departmentid}}"{{/editable}}>{{#category_badge}}{{> local_supportdesk/badge}}{{/category_badge}}</span></td>
+                        <td><span{{#editable}} data-edit-field="priority" data-menu="priority" data-current="{{rawpriority}}"{{/editable}}>{{#priority_badge}}{{> local_supportdesk/badge}}{{/priority_badge}}</span></td>
+                        {{#show_assignment_column}}<td><span{{#editable}} data-edit-field="assigned_to" data-menu="{{assignmentkey}}" data-current="{{assigneeid}}"{{/editable}}>{{assigned_to}}</span></td>{{/show_assignment_column}}
+                        <td class="supportdesk-actions" data-no-row-link><a href="{{view_url}}" class="supportdesk-action-link" title="{{#str}}view_ticket, local_supportdesk{{/str}}" aria-label="{{#str}}viewticketnumber, local_supportdesk, {{id}}{{/str}}"><i class="fa fa-sign-in" aria-hidden="true"></i></a></td>
+                    </tr>{{/tickets}}
+                    {{^tickets}}<tr><td colspan="{{#show_assignment_column}}7{{/show_assignment_column}}{{^show_assignment_column}}6{{/show_assignment_column}}">{{#filtered}}{{#str}}no_search_results, local_supportdesk{{/str}}{{/filtered}}{{^filtered}}{{#str}}no_tickets, local_supportdesk{{/str}}{{/filtered}}</td></tr>{{/tickets}}
+                    </tbody>
+                </table>
+            </div>
+            {{{paging}}}
+        </div>
     </div>
-    <p id="supportdesk-no-results" hidden role="status">{{#str}}no_search_results, local_supportdesk{{/str}}</p>
-    {{#has_pagination}}<nav aria-label="{{#str}}pagination_label, local_supportdesk{{/str}}"><ul class="pagination">
-        {{#prev_url}}<li class="page-item"><a class="page-link" href="{{prev_url}}">{{#str}}previous, local_supportdesk{{/str}}</a></li>{{/prev_url}}
-        {{#pagination}}<li class="page-item {{#active}}active{{/active}}"><a class="page-link" href="{{pagurl}}" {{#active}}aria-current="page"{{/active}}>{{pagnumber}}</a></li>{{/pagination}}
-        {{#next_url}}<li class="page-item"><a class="page-link" href="{{next_url}}">{{#str}}next, local_supportdesk{{/str}}</a></li>{{/next_url}}
-    </ul></nav>{{/has_pagination}}
 </div>
 {{#js}}require(['local_supportdesk/ticket_filter'], function(module) { module.init(); });{{/js}}
