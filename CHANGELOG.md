@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.0 (2026121604) - 2026-12-16
+
+- Notify the new assignee when someone assigns or reassigns a ticket. Staff can choose Moodle notifications, email or both.
+
 ## 1.24.0 (2026121603) - 2026-12-16
 
 - Edit status, priority, department and assignment in the ticket list. Change priority in the ticket management panel too.

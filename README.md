@@ -194,7 +194,7 @@ staff member. If neither is available, they go to the configured support mailbox
 Configure a fallback mailbox in the plugin settings so unassigned requests still
 reach someone. Guest reply emails use this address as Reply-To when configured.
 Replies to those emails are not currently imported into tickets; continue in the
-ticket system after login and association. This email address does not itself grant access to tickets. The optional **Send all tickets to this address as well** setting is disabled by default. Enable it to copy every ticket notification, including staff replies, to the mailbox while retaining normal recipient routing. An empty or invalid address receives no copy. The additional copy is omitted if the same address already receives the native Moodle email for that event, including permitted notification-email overrides. In-app-only notifications do not suppress the copy.
+ticket system after login and association. This email address does not itself grant access to tickets. The optional **Send all tickets to this address as well** setting is disabled by default. Enable it to send the mailbox a copy of notifications for new tickets, replies and changes of support area. Assignment notifications go only to the new assignee. An empty or invalid address receives no copy. The additional copy is omitted if the same address already receives the native Moodle email for that event, including permitted notification-email overrides. In-app-only notifications do not suppress the copy.
 
 In the conversation, staff can see how Support Desk notified the requester
 about each reply. For tickets without a linked account, the email includes the
@@ -205,6 +205,12 @@ ticket. Notification preferences determine whether Moodle also emails the notice
 The label records what Support Desk handed over for sending. It cannot confirm
 receipt. Older replies have no delivery record. The full email option for support
 areas applies only to staff notifications.
+
+When you assign a ticket to another staff member, only the new assignee receives
+the assignment notification. It includes the ticket number, subject, priority,
+your name and a link to the ticket. Staff can choose Moodle notifications, email
+or both under **Ticket assigned to you** in their notification preferences.
+Removing an assignment sends no notification.
 
 Users do not receive notifications for their own actions. Team membership controls
 notification routing, while the Support role controls ticket access.

@@ -163,6 +163,9 @@ final class admin_help {
             if ($topic === 'handling') {
                 $activity .= \html_writer::tag('p', get_string('quickedithelp', 'local_supportdesk'));
             }
+            if (in_array($topic, ['handling', 'delivery'], true)) {
+                $activity .= \html_writer::tag('p', get_string('assign_user_label_help', 'local_supportdesk'));
+            }
             $articles .= \html_writer::tag('article', \html_writer::tag('h3', $label, ['class' => 'h5', 'tabindex' => '-1'])
                 . get_string('adminhelp_' . $topic . '_article', 'local_supportdesk') . $activity, [
                     'data-supportdesk-help-article' => $topic, 'hidden' => 'hidden',

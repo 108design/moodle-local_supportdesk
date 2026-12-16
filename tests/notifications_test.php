@@ -28,11 +28,82 @@ namespace local_supportdesk;
 use local_supportdesk\local\department_team;
 use local_supportdesk\local\installer;
 use local_supportdesk\local\notifications;
+use local_supportdesk\local\ticket_editor;
 
 defined('MOODLE_INTERNAL') || die();
 
 /** Protect team/assignee/fallback routing and the opt-in mailbox copy. */
 final class notifications_test extends \advanced_testcase {
+    /** List and detail edits share one recipient-specific notification after a successful change. */
+    public function test_assignment_notifies_only_the_new_assignee(): void {
+        global $DB, $USER;
+        $this->resetAfterTest();
+        [$ticket, $owner, $agent] = $this->fixture();
+        $other = $this->getDataGenerator()->create_user();
+        role_assign(installer::install_role(), $other->id, \context_system::instance()->id);
+        set_config('teamvisibility', 1, 'local_supportdesk');
+        set_config('copyallsupportemail', 1, 'local_supportdesk');
+        set_config('support_email', 'copy@example.invalid', 'local_supportdesk');
+        $actor = fullname($USER);
+        $get = static fn() => $DB->get_record('local_supportdesk_tickets', ['id' => $ticket->id], '*', MUST_EXIST);
+        $assign = static fn($id) => ticket_editor::change((int)$ticket->id, 'assigned_to', (string)$id,
+            ticket_editor::revision($get()));
+        $mail = $this->redirectEmails();
+        $sink = $this->redirectMessages();
+        $assign(0);
+        $revision = ticket_editor::revision($get());
+        $assign($other->id);
+        $assign($other->id);
+        try {
+            ticket_editor::change((int)$ticket->id, 'assigned_to', (string)$agent->id, $revision);
+            $this->fail('Stale assignment accepted');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('editconflict', $e->errorcode);
+        }
+        $assign($agent->id);
+        notifications::assignment($ticket->id, $other->id, $USER);
+        $this->setUser($agent);
+        $assign(0);
+        $assign($agent->id);
+        $messages = $sink->get_messages();
+        $this->assertSame([(int)$other->id, (int)$agent->id], array_map('intval', array_column($messages, 'useridto')));
+        foreach ($messages as $message) {
+            $this->assertSame('ticket_assigned', $message->eventtype);
+            $this->assertStringContainsString($ticket->title, $message->subject);
+            $this->assertStringContainsString($actor, $message->fullmessage);
+            $this->assertStringContainsString('Medium', $message->fullmessage);
+            $this->assertStringContainsString('/local/supportdesk/view.php?id=' . $ticket->id, $message->contexturl);
+            $this->assertStringNotContainsString($ticket->description, $message->fullmessage);
+        }
+        $this->assertCount(0, $mail->get_messages());
+        $sink->close();
+        $mail->close();
+    }
+
+    /** Exercise the native processor and the assignee's preferences without sending external email. */
+    public function test_assignment_email_follows_personal_preferences(): void {
+        global $DB;
+        [$ticket, $owner, $agent, $sink] = $this->email_fixture();
+        $get = static fn() => $DB->get_record('local_supportdesk_tickets', ['id' => $ticket->id], '*', MUST_EXIST);
+        $assign = static fn($id) => ticket_editor::change((int)$ticket->id, 'assigned_to', (string)$id,
+            ticket_editor::revision($get()));
+        $key = 'message_provider_local_supportdesk_ticket_assigned_enabled';
+        $assign(0);
+        set_user_preference($key, 'popup', $agent);
+        $assign($agent->id);
+        $this->assertCount(0, $sink->get_messages());
+        $this->assertTrue($DB->record_exists('notifications', [
+            'component' => 'local_supportdesk', 'eventtype' => 'ticket_assigned', 'useridto' => $agent->id,
+        ]));
+        $assign(0);
+        set_user_preference($key, 'email', $agent);
+        $assign($agent->id);
+        $this->assertCount(1, $sink->get_messages());
+        $this->assertSame($agent->email, $sink->get_messages()[0]->to);
+        $this->assert_ticket_link($sink->get_messages()[0], '/local/supportdesk/view.php', (int)$ticket->id);
+        $sink->close();
+    }
+
     public function test_default_routing_excludes_actor_without_activating_fallback(): void {
         global $DB;
         $this->resetAfterTest();

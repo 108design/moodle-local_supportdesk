@@ -25,8 +25,52 @@
 namespace local_supportdesk\local;
 defined('MOODLE_INTERNAL') || die();
 
-/** Explicit routing: department team, ticket assignee, then configured support mailbox. */
+/** Route staff and requester notifications, keeping assignments private to the new assignee. */
 class notifications {
+    /** Send a separate Moodle notification after a change of assignee. No team or mailbox copies. */
+    public static function assignment(int $ticketid, int $userid, \stdClass $actor): void {
+        global $DB;
+        if ($userid <= 0 || $userid === (int)$actor->id) {
+            return;
+        }
+        try {
+            // The edit lock has been released. Check the current assignment and access before sending.
+            $ticket = $DB->get_record('local_supportdesk_tickets', ['id' => $ticketid, 'assigned_to' => $userid]);
+            if (!$ticket || !access::can_manage_ticket($ticket, $userid)) {
+                return;
+            }
+            $user = $DB->get_record('user', ['id' => $userid, 'deleted' => 0, 'suspended' => 0, 'confirmed' => 1]);
+            if (!$user || $user->auth === 'nologin') {
+                return;
+            }
+            $strings = get_string_manager();
+            $url = (new \moodle_url('/local/supportdesk/view.php', ['id' => $ticketid]))->out(false);
+            $a = (object)[
+                'id' => $ticketid,
+                'title' => clean_param(str_replace(["\r", "\n"], ' ', $ticket->title), PARAM_TEXT),
+                'actor' => fullname($actor),
+                'priority' => $strings->get_string('priority_' . $ticket->priority, 'local_supportdesk', null, $user->lang),
+                'url' => $url,
+            ];
+            $message = new \core\message\message();
+            $message->component = 'local_supportdesk';
+            $message->name = 'ticket_assigned';
+            $message->userfrom = \core_user::get_noreply_user();
+            $message->userto = $user;
+            $message->notification = 1;
+            $message->subject = $strings->get_string('assignmentsubject', 'local_supportdesk', $a, $user->lang);
+            $message->fullmessage = $strings->get_string('assignmentbody', 'local_supportdesk', $a, $user->lang);
+            $message->fullmessageformat = FORMAT_PLAIN;
+            $message->fullmessagehtml = self::email_html($message->fullmessage, $url);
+            $message->contexturl = $url;
+            $message->contexturlname = $strings->get_string('view_ticket', 'local_supportdesk', null, $user->lang);
+            message_send($message);
+        } catch (\Throwable $e) {
+            // The assignment is already committed. A delivery failure must not prompt a second edit.
+            debugging('Support Desk assignment notification failed', DEBUG_DEVELOPER);
+        }
+    }
+
     /** Resolve assignments before excluding the actor; self-actions never activate the mailbox fallback. */
     public static function staff_members(\stdClass $ticket): array {
         $users = department_team::members((int)$ticket->category_id);

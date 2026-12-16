@@ -496,6 +496,7 @@ foreach (access::STATUSES as $statusvalue) {
 $templatedata += ['voice_field' => 'reply_voice', 'file_field' => 'reply_files[]', 'file_id' => 'reply_file_input'];
 $sidebars = ['ticket_information' => 'ticket_information'];
 if ($showadminpanel) {
+    $templatedata['assignmenthelp'] = $OUTPUT->help_icon('assign_user_label', 'local_supportdesk');
     $templatedata['priorityhelp'] = $OUTPUT->help_icon('changepriority', 'local_supportdesk');
     $sidebars += ['management' => 'ticket_management', 'notes' => 'internal_notes_heading', 'related' => 'recent_tickets_heading'];
     if ($ticketlog) { $sidebars['history'] = 'ticket_log'; }

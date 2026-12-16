@@ -120,3 +120,11 @@ $string['adminhelp_search_article'] = '<p>„Aktiv“ zeigt alle noch nicht gesc
 $string['editconflict'] = 'Das Ticket hat sich inzwischen geändert. Prüfe vor dem nächsten Versuch die aktuellen Werte.';
 $string['editfailed'] = 'Die Änderung konnte nicht bestätigt werden. Lade die Liste neu und prüfe das Ticket.';
 $string['quickedithelp'] = 'In der Liste kannst du Status, Priorität, Bereich und Zuständigkeit direkt ändern. Klicke dazu auf einen Wert mit Pfeil. Die Auswahl wird sofort gespeichert. Einen Bereichswechsel bestätigst du zuerst, da das neue Team benachrichtigt werden kann. Passt das Ticket danach nicht mehr zum Filter oder entfällt dein Zugriff, verschwindet es aus der Liste. In der Ticketverwaltung speicherst du eine neue Priorität über die Schaltfläche neben dem Auswahlfeld.';
+$string['assignmentsubject'] = 'Dir wurde Ticket {$a->id} zugewiesen: {$a->title}';
+$string['assignmentbody'] = '{$a->actor} hat dir Ticket {$a->id} zugewiesen.
+
+Betreff: {$a->title}
+Priorität: {$a->priority}
+
+Ticket ansehen: {$a->url}';
+$string['assign_user_label_help'] = 'Wenn du ein Ticket einer anderen Person zuweist, erhält nur die neu zuständige Person eine Benachrichtigung. Unter „Systemnachrichten“ kann sie für „Ticket zugewiesen“ wählen, ob sie in Moodle, per E-Mail oder auf beiden Wegen benachrichtigt wird. Wenn du dir das Ticket selbst zuweist oder die Zuweisung aufhebst, wird keine Benachrichtigung verschickt.';

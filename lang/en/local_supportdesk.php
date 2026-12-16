@@ -533,3 +533,12 @@ $string['editsaved'] = 'Change saved.';
 $string['confirmmove'] = 'Move this ticket? The new team may receive a notification and access to the ticket.';
 $string['quickedithelp'] = 'In the list, select a value with an arrow to change the status, priority, department or assignment. Changes take effect immediately. Moving a ticket requires confirmation and can notify the new team. A ticket may disappear from your view if it no longer matches the filters or you lose access. In the ticket management panel, use the save button beside the priority to apply a change.';
 $string['changepriority_help'] = 'Saving a priority adds an entry to the ticket history. It does not change the ticket status or send a reply.';
+$string['messageprovider:ticket_assigned'] = 'Ticket assigned to you';
+$string['assignmentsubject'] = 'Ticket {$a->id} assigned to you: {$a->title}';
+$string['assignmentbody'] = '{$a->actor} assigned ticket {$a->id} to you.
+
+Subject: {$a->title}
+Priority: {$a->priority}
+
+View ticket: {$a->url}';
+$string['assign_user_label_help'] = 'When you assign a ticket to someone else, only the new assignee receives a notification. They can choose whether to receive it in Moodle, by email or both under "Ticket assigned to you" in their notification preferences. Assigning a ticket to yourself or removing an assignment sends no notification.';

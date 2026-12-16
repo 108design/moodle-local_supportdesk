@@ -532,3 +532,12 @@ $string['editsaved'] = 'Änderung gespeichert.';
 $string['confirmmove'] = 'Ticket verschieben? Das neue Team kann eine Benachrichtigung und Zugriff auf das Ticket erhalten.';
 $string['quickedithelp'] = 'In der Liste können Sie Status, Priorität, Bereich und Zuständigkeit direkt ändern. Klicken Sie dazu auf einen Wert mit Pfeil. Die Auswahl wird sofort gespeichert. Einen Bereichswechsel bestätigen Sie zuerst, da das neue Team benachrichtigt werden kann. Passt das Ticket danach nicht mehr zum Filter oder entfällt Ihr Zugriff, verschwindet es aus der Liste. In der Ticketverwaltung speichern Sie eine neue Priorität über die Schaltfläche neben dem Auswahlfeld.';
 $string['changepriority_help'] = 'Beim Speichern wird die neue Priorität im Ticketverlauf festgehalten. Der Status bleibt unverändert. Es wird keine Antwort verschickt.';
+$string['messageprovider:ticket_assigned'] = 'Ticket zugewiesen';
+$string['assignmentsubject'] = 'Ihnen wurde Ticket {$a->id} zugewiesen: {$a->title}';
+$string['assignmentbody'] = '{$a->actor} hat Ihnen Ticket {$a->id} zugewiesen.
+
+Betreff: {$a->title}
+Priorität: {$a->priority}
+
+Ticket ansehen: {$a->url}';
+$string['assign_user_label_help'] = 'Wenn Sie ein Ticket einer anderen Person zuweisen, erhält nur die neu zuständige Person eine Benachrichtigung. Unter „Systemnachrichten“ kann sie für „Ticket zugewiesen“ wählen, ob sie in Moodle, per E-Mail oder auf beiden Wegen benachrichtigt wird. Wenn Sie sich das Ticket selbst zuweisen oder die Zuweisung aufheben, wird keine Benachrichtigung verschickt.';

@@ -114,6 +114,8 @@ final class ticket_editor {
         }
         if ($field === 'category_id') {
             notifications::send($ticket, (int)$USER->id, 'moved');
+        } else if ($field === 'assigned_to' && (int)$value > 0 && (int)$value !== (int)$USER->id) {
+            notifications::assignment($id, (int)$value, $USER);
         }
     }
 
